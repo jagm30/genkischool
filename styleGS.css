@@ -285,37 +285,48 @@ a {
     transform: scale(1.05);
 }
 
-/* --- HERO SLIDER --- */
+/* --- HERO SLIDER (RESPONSIVO) --- */
 .hero-slider {
     position: relative;
     width: 100%;
-    /* Estas tres propiedades son la clave para que el fondo se vea bien */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    /* Dependiendo de tu diseño, puedes darle una altura mínima */
-    min-height: 95vh; 
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 85vh;      /* fallback */
+    min-height: 85svh;     /* respeta la barra del navegador móvil */
 }
 
+.slider-overlay {
+    position: absolute;
+    inset: 0;
+    background: transparent; /* pon rgba(255,255,255,.25) si quieres aclarar el fondo */
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Todos los slides se apilan en la misma celda del grid:
+   la altura del hero ahora la define el slide más alto */
 .slider-wrapper {
-    height: 100%;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    flex: 1;
     width: 100%;
 }
 
 .slide {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 95%;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    grid-area: 1 / 1;
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center; /* Centra el contenido en pantallas ultra anchas */
-    padding: 0 5%; /* Reducimos ligeramente el padding lateral para dar más aire */
+    justify-content: center;
+    padding: 50px 5% 90px;  /* el espacio inferior deja lugar a los dots */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
 .slide.active {
@@ -327,41 +338,38 @@ a {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     align-items: center;
-    gap: 40px; /* Reducimos el espacio directo entre texto e imagen */
+    gap: clamp(20px, 4vw, 40px);
     width: 100%;
-    max-width: 1200px; /* Evita que el texto y la imagen se sigan separando en pantallas grandes */
-    margin: 0 auto; /* Centra el bloque de contenido en el slider */
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-/* Texto a la izquierda */
-.slide-text {
-    z-index: 10;
-}
+.slide-text { z-index: 10; }
 
 .slide-text h2 {
-    font-size: 3.8rem;
+    font-size: clamp(2rem, 5vw, 3.8rem);
     color: var(--blue-primary);
     line-height: 1.1;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .slide-text h2 span {
     display: block;
     color: var(--blue-primary);
-    font-weight: 400; /* Estilo Andes: título grueso y delgado */
+    font-weight: 400;
 }
 
 .slide-text p {
-    font-size: 1.15rem;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
     color: #666;
     max-width: 500px;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
-/* Botones estilo referencia */
 .slide-btns {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 15px 20px;
     align-items: center;
 }
 
@@ -370,58 +378,38 @@ a {
     color: var(--blue-primary);
     transition: var(--transition);
 }
+.btn-secondary:hover { color: var(--red-accent); }
 
-.btn-secondary:hover {
-    color: var(--red-accent);
-}
-
-/* --- COMPOSICIÓN CREATIVA (LADO DERECHO) --- */
+/* Lado derecho: la altura ya no es fija */
 .slide-visual {
     position: relative;
-    height: 500px;
     display: flex;
     justify-content: center;
     align-items: center;
+    min-width: 0;
 }
 
-/* La forma orgánica de fondo (Blob) */
-.blob-shape {
-    position: absolute;
-    width: 110%;
-    height: 110%;
-    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-    z-index: 1;
-    opacity: 0.15; /* Opacidad sutil como en la referencia */
-    animation: morphing 10s infinite alternate;
-}
-
-@keyframes morphing {
-    0% { border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%; }
-    100% { border-radius: 70% 30% 50% 50% / 50% 60% 40% 60%; }
-}
-
-/* Imagen del niño / recorte */
 .slide-visual img {
     position: relative;
     z-index: 2;
-    height: 120%;
     width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(520px, 60vh);
     object-fit: contain;
-    /* Efecto para que parezca un recorte flotante */
     filter: drop-shadow(10px 20px 30px rgba(0,0,0,0.1));
-    transform: scale(0.9);
+    transform: scale(0.95);
     transition: transform 1.2s ease;
 }
 
-.slide.active .slide-visual img {
-    transform: scale(1.05); /* Pequeño zoom al entrar */
-}
+.slide.active .slide-visual img { transform: scale(1); }
 
-/* Dots de navegación */
+/* Dots centrados siempre */
 .slider-dots {
     position: absolute;
-    bottom: 100px;
-    left: 28%;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     gap: 12px;
     z-index: 100;
@@ -442,17 +430,27 @@ a {
     border-radius: 20px;
 }
 
-/* Responsive */
+/* Tablet */
 @media (max-width: 992px) {
+    .hero-slider { min-height: auto; }
+    .slide { padding: 40px 6% 80px; }
     .slide-content {
         grid-template-columns: 1fr;
         text-align: center;
     }
-    .slide-text h2 { font-size: 2.5rem; }
-    .slide-text p { margin: 0 auto 30px; }
+    .slide-text p { margin: 0 auto 25px; }
     .slide-btns { justify-content: center; }
-    .slide-visual { height: 350px; margin-top: 30px; }
-    .slider-dots { left: 50%; transform: translateX(-50%); }
+    .slide-visual img { max-height: 40vh; }
+}
+
+/* Celular */
+@media (max-width: 576px) {
+    .slide { padding: 30px 5% 70px; }
+    .slide-text h2 { margin-bottom: 14px; }
+    .slide-text p { margin-bottom: 20px; }
+    .btn-primary { padding: 12px 28px; font-size: 0.9rem; }
+    .slide-visual img { max-height: 32vh; }
+    .slider-dots { bottom: 20px; }
 }
 
 /* Pseudo-elemento para colocar el logotipo de referencia con opacidad controlada */
