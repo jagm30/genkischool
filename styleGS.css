@@ -340,7 +340,7 @@ a {
     align-items: center;
     gap: clamp(20px, 4vw, 40px);
     width: 100%;
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
