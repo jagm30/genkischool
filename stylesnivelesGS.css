@@ -630,46 +630,68 @@ a {
 
 
 /* =========================================================
-   MEJORAS PARA ESCRITORIO (≥ 901px)
-   Pégalo DESPUÉS del bloque @media (max-width: 900px)
+   NIVEL ACADÉMICO – VERSIÓN 2
+   Reemplaza el bloque anterior "MEJORAS PARA ESCRITORIO".
+   Pégalo DESPUÉS del bloque @media (max-width: 900px).
    ========================================================= */
+
+/* ---------- Base (aplica en móvil y escritorio) ---------- */
+/* Rejilla de columnas para Maternal ("Materias Kaizen") */
+.kaizen-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.kaizen-col .col-title {
+  margin-top: 0;
+}
+
+/* ---------- Escritorio ---------- */
 @media (min-width: 901px) {
 
   .secundaria-section {
     max-width: 1240px;
-    padding: 70px 40px 90px;
+    padding: 70px 64px 90px;
   }
 
   .secundaria-container {
     gap: 80px;
   }
 
-  /* ---------- FILA SUPERIOR ---------- */
+  /* ===== NUEVO ACOMODO =====
+     [ imagen ] [ título    ]
+     [ imagen ] [ objetivo  ]
+     [      tarjeta NEM     ]                              */
   .secundaria-top {
     grid-template-columns: 5fr 6fr;
-    gap: 70px;
+    grid-template-areas:
+      "image title"
+      "image objective"
+      "nem   nem";
+    column-gap: 70px;
+    row-gap: 32px;
     align-items: center;
   }
 
-  .hero-img {
-    width: 88%;
-    z-index: 4;
-    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.18));
-  }
-
-  /* ---------- CONTENIDO ACADÉMICO ---------- */
+  /* Los hijos de .academic-content pasan a ser items directos del grid */
   .academic-content {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
+    display: contents;
   }
 
+  .hero-image-wrapper { grid-area: image; }
+  .title-group        { grid-area: title;     align-self: end; }
+  .objective-block    { grid-area: objective; align-self: start; }
+  .nem-block          { grid-area: nem; }
+
+
+
+  /* ---------- Título ---------- */
   .title-group {
     position: relative;
     padding-bottom: 22px;
   }
 
-  /* Línea decorativa bajo el título */
   .title-group::after {
     content: "";
     position: absolute;
@@ -682,7 +704,7 @@ a {
   }
 
   .main-title {
-    font-size: clamp(2.8rem, 4.2vw, 3.8rem);
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
     font-weight: 800;
     letter-spacing: 3px;
   }
@@ -693,7 +715,7 @@ a {
     letter-spacing: 6px;
   }
 
-  /* Objetivo en tarjeta */
+  /* ---------- Objetivo general ---------- */
   .objective-block {
     margin: 0;
     padding: 24px 28px;
@@ -712,41 +734,42 @@ a {
     margin-bottom: 10px;
   }
 
-  /* Bloque NEM */
+  /* ---------- Tarjeta NEM / Materias Kaizen (ancho completo) ---------- */
   .nem-block {
-    padding: 26px 28px;
+    padding: 34px 40px;
     background: #ffffff;
     border: 1px solid #e6eaf2;
-    border-radius: 12px;
+    border-radius: 14px;
     box-shadow: 0 8px 24px rgba(25, 51, 117, 0.07);
   }
 
   .nem-title {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     letter-spacing: 1px;
+    margin-bottom: 4px;
   }
 
   .nem-subtitle {
     font-size: 0.85rem;
     letter-spacing: 2px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
     border-bottom: 1px solid #e6eaf2;
   }
 
+  /* Lista NEM en 2 columnas aprovechando el ancho */
   .nem-list {
-    font-size: 0.93rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 56px;
+    font-size: 0.95rem;
     line-height: 1.6;
   }
 
   .nem-list li {
     position: relative;
     padding-left: 22px;
-    margin-bottom: 12px;
-  }
-
-  .nem-list li:last-child {
-    margin-bottom: 0;
+    margin: 0;
   }
 
   .nem-list li::before {
@@ -764,9 +787,60 @@ a {
     color: var(--navy-blue);
   }
 
-  /* ---------- MODELO JAPONÉS ---------- */
+  /* Maternal: 3 columnas separadas por líneas finas */
+  .kaizen-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 22px;
+    padding-top: 26px;
+    border-top: 1px solid #e6eaf2;
+  }
+
+  .kaizen-col {
+    padding: 0 32px;
+    border-left: 1px solid #e6eaf2;
+  }
+
+  .kaizen-col:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .kaizen-col:last-child {
+    padding-right: 0;
+  }
+
+  /* ---------- Listas en japonés ---------- */
+  .col-title {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+
+  .jp-list {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .jp-list li {
+    padding: 8px 0;
+    margin: 0;
+    border-bottom: 1px dashed #e6eaf2;
+  }
+
+  .jp-list li:last-child {
+    border-bottom: none;
+  }
+
+  .jp-term {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+  }
+
+  /* ---------- Modelo Japonés Genki ---------- */
   .secundaria-bottom {
-    position: relative;
     padding: 60px 50px 55px;
     background: linear-gradient(180deg, #f7fafc 0%, #ffffff 100%);
     border-radius: 20px;
@@ -782,7 +856,6 @@ a {
     margin-bottom: 45px;
   }
 
-  /* Líneas a los lados del título */
   .japanese-model-title::before,
   .japanese-model-title::after {
     content: "";
@@ -810,58 +883,35 @@ a {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  .model-col:nth-child(2) {
-    border-top-color: var(--red-accent);
-  }
-
-  .model-col:nth-child(3) {
-    border-top-color: var(--navy-blue);
-  }
+  .model-col:nth-child(2) { border-top-color: var(--red-accent); }
+  .model-col:nth-child(3) { border-top-color: var(--navy-blue); }
 
   .model-col:hover {
     transform: translateY(-6px);
     box-shadow: 0 16px 34px rgba(25, 51, 117, 0.14);
   }
 
-  .col-title {
-    font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 18px;
+  .model-col .col-title {
     padding-bottom: 12px;
     border-bottom: 1px solid #e6eaf2;
+    margin-bottom: 18px;
   }
 
-  .jp-list {
-    font-size: 0.9rem;
-    line-height: 1.55;
-  }
-
-  .jp-list li {
-    padding: 8px 0;
-    margin: 0;
-    border-bottom: 1px dashed #e6eaf2;
-  }
-
-  .jp-list li:last-child {
-    border-bottom: none;
-  }
-
-  .jp-term {
-    display: block;
-    font-size: 0.95rem;
-    margin-bottom: 2px;
+  /* ---------- Botones flotantes más compactos (evitan tapar las tarjetas) ---------- */
+  .social-btn {
+    width: 58px;
+    height: 52px;
+    padding-left: 13px;
+    font-size: 28px;
   }
 }
 
-/* Pantallas de escritorio muy anchas */
 @media (min-width: 1400px) {
   .secundaria-section {
     max-width: 1360px;
   }
 }
 
-/* --- Termina apartado Nivel Académico --- */
 /* --- Termina apartado Nivel Académico --- */
 
 
