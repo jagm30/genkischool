@@ -65,112 +65,115 @@
 </header>
 
 
-    <section class="contacto-section">
+   <section class="contacto-section">
+
+  <div class="contacto-header">
+    <h1 class="contacto-titulo">CONTACTO</h1>
+    <span class="kanji-sub">お問い合わせ</span>
+    <p class="contacto-intro">Déjanos tus datos y te responderemos lo antes posible.</p>
+  </div>
+
   <div class="contacto-container">
-    
+
     <div class="contacto-main">
-      <h1 class="contacto-titulo">CONTACTO</h1>
-      
       <form class="contacto-form">
         <div class="form-group">
           <label for="nombre">Nombre*</label>
-          <input type="text" id="nombre" required>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
         </div>
-        
+
         <div class="form-group">
           <label for="email">E-mail*</label>
-          <input type="email" id="email" required>
+          <input type="email" id="email" name="email" autocomplete="email" required>
         </div>
-        
+
         <div class="form-group">
           <label for="telefono">Teléfono</label>
-          <input type="tel" id="telefono">
+          <input type="tel" id="telefono" name="telefono" autocomplete="tel">
         </div>
-        
-        <div class="input-group">
-  <label for="nivel-interes">Nivel de interés</label>
-  <div class="select-wrapper">
-    <select id="nivel-interes" name="nivel-interes">
-      <option value="" disabled selected hidden></option> <option value="maternal">Maternal</option>
-      <option value="preescolar">Preescolar</option>
-      <option value="primaria">Primaria</option>
-      <option value="secundaria">Secundaria</option>
-    </select>
-  </div>
-</div>
-        
+
+        <div class="form-group">
+          <label for="nivel-interes">Nivel de interés</label>
+          <div class="select-wrapper">
+            <select id="nivel-interes" name="nivel-interes">
+              <option value="" disabled selected hidden>Selecciona una opción</option>
+              <option value="maternal">Maternal</option>
+              <option value="preescolar">Preescolar</option>
+              <option value="primaria">Primaria</option>
+              <option value="secundaria">Secundaria</option>
+            </select>
+          </div>
+        </div>
+
         <div class="form-group full-width">
           <label for="mensaje">Mensaje</label>
-          <textarea id="mensaje" rows="5"></textarea>
+          <textarea id="mensaje" name="mensaje" rows="5"></textarea>
         </div>
-        
+
         <div class="form-actions full-width">
           <button type="submit" class="btn-enviar">ENVIAR</button>
           <span class="form-nota">*Campos obligatorios</span>
         </div>
       </form>
-      
-      <div class="info-grid">
-        <div class="info-item">
-          <div class="info-icon">
-            <!-- Ubicación -->
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-            </svg>
-          </div>
-          <h3>Dirección</h3>
-          <p>Vicente Guerrero #520, Col. Castillo Tielmans, CP. 29070, Tuxtla Gutiérrez, Chiapas.</p>
-        </div>
-        
-        <div class="info-item">
-          <div class="info-icon">
-            <!-- Teléfono -->
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-            </svg>
-          </div>
-          <h3>Teléfono</h3>
-          <p>+52 961 207 4885</p>
-        </div>
-        
-        <div class="info-item">
-          <div class="info-icon">
-            <!-- E-mail -->
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-          </div>
-          <h3>E-mail</h3>
-          <p>direccion@genkischool.edu.mx<br>contabilidad@genkischool.edu.mx</p>
-        </div>
-        
-        <div class="info-item">
-          <div class="info-icon">
-            <!-- Horario / Reloj -->
-            <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-              <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-            </svg>
-          </div>
-          <h3>Horario</h3>
-          <p>8:00 a.m. a 4:00 p.m.</p>
-        </div>
-      </div>
     </div>
-    
-    <div class="contacto-sidebar">
-      <div class="banner-card">
-        <div class="banner-overlay">
-          <h2>Excelencia <span>japonesa</span></h2>
+
+    <aside class="info-panel">
+      <h2 class="info-panel-title">Datos de contacto</h2>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <!-- Ubicación -->
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
         </div>
-        <img src="GenkiToriiCB.png" alt="Instalaciones Genki School">
+        <h3>Dirección</h3>
+        <p>Vicente Guerrero #520, Col. Castillo Tielmans, CP. 29070, Tuxtla Gutiérrez, Chiapas.</p>
       </div>
-    </div>
-    
+
+      <div class="info-item">
+        <div class="info-icon">
+          <!-- Teléfono -->
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+        </div>
+        <h3>Teléfono</h3>
+        <p><a href="tel:+529612074885">+52 961 207 4885</a></p>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <!-- E-mail -->
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <h3>E-mail</h3>
+        <p>
+          <a href="mailto:direccion@genkischool.edu.mx">direccion@genkischool.edu.mx</a><br>
+          <a href="mailto:contabilidad@genkischool.edu.mx">contabilidad@genkischool.edu.mx</a>
+        </p>
+      </div>
+
+      <div class="info-item">
+        <div class="info-icon">
+          <!-- Horario / Reloj -->
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+          </svg>
+        </div>
+        <h3>Horario</h3>
+        <p>8:00 a.m. a 4:00 p.m.</p>
+      </div>
+    </aside>
+
   </div>
-  
+
   <div class="mapa-container">
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7641.385781128578!2d-93.08256569999999!3d16.7421685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ed279f15555555%3A0x1b508ad0e81dd7c4!2sCOLEGIO%20JAPON%C3%89S%20GENKI%20SCHOOL!5e0!3m2!1ses!2smx!4v1784342388575!5m2!1ses!2smx" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe title="Ubicación de Genki School en Tuxtla Gutiérrez" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7641.385781128578!2d-93.08256569999999!3d16.7421685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ed279f15555555%3A0x1b508ad0e81dd7c4!2sCOLEGIO%20JAPON%C3%89S%20GENKI%20SCHOOL!5e0!3m2!1ses!2smx!4v1784342388575!5m2!1ses!2smx" width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
+
 </section>
     
 
