@@ -246,319 +246,116 @@ a {
 }
 
 
-/* Variables de Color e Identidad */
-:root {
-  --blue-primary: #1b2a75;
-  --gold-accent: #db9e26;
-  --bg-input: #f0f1f6;
-  --text-dark: #333333;
-  --text-muted: #666666;
-}
+<section class="contacto-section">
 
-/* Sección Contenedora General */
-.contacto-section {
-  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
-  max-width: 1200px;
-  margin: 40px auto;
-  padding: 0 20px;
-  box-sizing: border-box;
-}
+  <div class="contacto-header">
+    <h1 class="contacto-titulo">CONTACTO</h1>
+    <span class="kanji-sub">お問い合わせ</span>
+    <p class="contacto-intro">Déjanos tus datos y te responderemos lo antes posible.</p>
+  </div>
 
-.contacto-container {
-  display: flex;
-  gap: 40px;
-  margin-bottom: 40px;
-}
+  <div class="contacto-container">
 
-/* Columna Principal (Formulario e Información) */
-.contacto-main {
-  flex: 2;
-}
+    <div class="contacto-main">
+      <form class="contacto-form">
+        <div class="form-group">
+          <label for="nombre">Nombre*</label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        </div>
 
-.contacto-titulo {
-  color: var(--blue-primary);
-  font-size: 4rem;
-  font-weight: 800;
-  margin-top: 0;
-  margin-bottom: 25px;
-  letter-spacing: 0.5px;
-}
+        <div class="form-group">
+          <label for="email">E-mail*</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
 
-/* Formulario en Grid de 2 Columnas */
-.contacto-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px 25px;
-  margin-bottom: 40px;
-}
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+        </div>
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
+        <div class="form-group">
+          <label for="nivel-interes">Nivel de interés</label>
+          <div class="select-wrapper">
+            <select id="nivel-interes" name="nivel-interes">
+              <option value="" disabled selected hidden>Selecciona una opción</option>
+              <option value="maternal">Maternal</option>
+              <option value="preescolar">Preescolar</option>
+              <option value="primaria">Primaria</option>
+              <option value="secundaria">Secundaria</option>
+            </select>
+          </div>
+        </div>
 
-.form-group.full-width {
-  grid-column: span 2;
-}
+        <div class="form-group full-width">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+        </div>
 
-.form-group label {
-  color: var(--blue-primary);
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 5px;
-}
+        <div class="form-actions full-width">
+          <button type="submit" class="btn-enviar">ENVIAR</button>
+          <span class="form-nota">*Campos obligatorios</span>
+        </div>
+      </form>
+    </div>
 
-.form-group input, 
-.form-group textarea {
-  background-color: var(--bg-input);
-  border: none;
-  border-radius: 6px;
-  padding: 12px;
-  font-size: 1rem;
-  color: var(--text-dark);
-  outline: none;
-  transition: background-color 0.2s;
-}
+    <aside class="info-panel">
+      <h2 class="info-panel-title">Datos de contacto</h2>
 
-.form-group input:focus, 
-.form-group textarea:focus {
-  background-color: #e5e7f0;
-}
+      <div class="info-item">
+        <div class="info-icon">
+          <!-- Ubicación -->
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+        </div>
+        <h3>Dirección</h3>
+        <p>Vicente Guerrero #520, Col. Castillo Tielmans, CP. 29070, Tuxtla Gutiérrez, Chiapas.</p>
+      </div>
 
-/* Contenedor general del campo */
-.input-group {
-  font-family: 'Montserrat', 'Noto Sans JP', sans-serif; /* Cambia por la tipografía de tu web */
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  max-width: 600px; /* Ajusta el ancho según lo requieras */
-}
+      <div class="info-item">
+        <div class="info-icon">
+          <!-- Teléfono -->
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+        </div>
+        <h3>Teléfono</h3>
+        <p><a href="tel:+529612074885">+52 961 207 4885</a></p>
+      </div>
 
-/* Estilo del texto del título */
-.input-group label {
-  color: #0b2570; /* Color azul de tu imagen */
-  font-weight: 600;
-  font-size: 14px;
-}
+      <div class="info-item">
+        <div class="info-icon">
+          <!-- E-mail -->
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <h3>E-mail</h3>
+        <p>
+          <a href="mailto:direccion@genkischool.edu.mx">direccion@genkischool.edu.mx</a><br>
+          <a href="mailto:contabilidad@genkischool.edu.mx">contabilidad@genkischool.edu.mx</a>
+        </p>
+      </div>
 
-/* Contenedor del select para posicionar la flecha personalizada */
-.select-wrapper {
-  position: relative;
-  width: 100%;
-}
+      <div class="info-item">
+        <div class="info-icon">
+          <!-- Horario / Reloj -->
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+          </svg>
+        </div>
+        <h3>Horario</h3>
+        <p>8:00 a.m. a 4:00 p.m.</p>
+      </div>
+    </aside>
 
-/* Estilo del menú desplegable (idéntico a tu cuadro gris) */
-.select-wrapper select {
-  width: 100%;
-  padding: 14px 16px;
-  font-size: 12px;
-  background-color: #f0f2f5; /* Color gris claro de fondo */
-  border: none;
-  border-radius: 6px; /* Bordes redondeados */
-  color: #333;
-  cursor: pointer;
-  
-  /* Quita la flecha por defecto del sistema operativo */
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none; 
-}
+  </div>
 
-/* Crea la flechita hacia abajo usando CSS puro */
-.select-wrapper::after {
-  content: "";
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  /* Dibuja un triángulo apuntando hacia abajo */
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-top: 6px solid #0b2570; /* Color de la flecha igual al título */
-  pointer-events: none; /* Permite hacer clic a través de la flecha */
-}
+  <div class="mapa-container">
+    <iframe title="Ubicación de Genki School en Tuxtla Gutiérrez" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7641.385781128578!2d-93.08256569999999!3d16.7421685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ed279f15555555%3A0x1b508ad0e81dd7c4!2sCOLEGIO%20JAPON%C3%89S%20GENKI%20SCHOOL!5e0!3m2!1ses!2smx!4v1784342388575!5m2!1ses!2smx" width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
 
-/* Efecto visual opcional al pasar el mouse */
-.select-wrapper select:hover {
-  background-color: #e4e7eb;
-}
-
-/* Quita el borde azul molesto al hacer clic (puedes cambiarlo por un box-shadow si quieres) */
-.select-wrapper select:focus {
-  outline: none;
-}
-
-/* Botón y Fila de Acciones */
-.form-actions {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.btn-enviar {
-  background-color: var(--gold-accent);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 10px 30px;
-  font-weight: bold;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.btn-enviar:hover {
-  background-color: #e52421;
-}
-
-.form-nota {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-/* Grid de Información de Contacto (4 Columnas) */
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  border-top: 1px solid #e0e0e0;
-  padding-top: 30px;
-}
-
-.info-item {
-  text-align: center;
-}
-
-.info-icon {
-  font-size: 1.5rem;
-  color: var(--gold-accent);
-  margin-bottom: 8px;
-}
-
-.info-item h3 {
-  color: var(--gold-accent);
-  font-size: 1rem;
-  margin: 0 0 8px 0;
-  font-weight: 600;
-}
-
-.info-item p {
-  color: var(--blue-primary);
-  font-size: 0.8rem;
-  line-height: 1.4;
-  margin: 0;
-  font-weight: 500;
-}
-
-/* Columna Lateral (Banner Visual) */
-.contacto-sidebar {
-  flex: 1;
-  min-width: 280px;
-}
-
-.banner-card {
-  position: relative;
-  height: 100%;
-  min-height: 500px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-.banner-card img {
-  width: 110%;
-  height: 110%;
-  object-fit: cover;
-  display: block;
-}
-
-.banner-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 70px 20px;
-  text-align: center;
-  color: white;
-}
-
-.banner-overlay h2 {
-  font-size: 3rem;
-  font-style: italic;
-  font-weight: 300;
-  margin: 0;
-  line-height: 1.2;
-}
-
-.banner-overlay h2 span {
-  display: block;
-  font-size: 3rem;
-  font-style: normal;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-/* Círculo rojo estilo bandera de Japón de fondo opcional en el texto */
-.banner-overlay::before {
-  content: "";
-  position: absolute;
-  top: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 70px;
-  height: 70px;
-  background-color: #e60012;
-  border-radius: 50%;
-  z-index: -1;
-  opacity: 0.8;
-}
-
-/* Contenedor del Mapa */
-.mapa-container {
-  width: 100%;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-}
-
-/* Media Queries para Diseño Responsivo */
-@media (max-width: 992px) {
-  .contacto-container {
-    flex-direction: column;
-  }
-  
-  .contacto-sidebar {
-    order: -1; /* Mueve el banner visual arriba en tabletas si se desea */
-  }
-  
-  .banner-card {
-    min-height: 250px;
-  }
-
-  .info-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-  }
-}
-
-@media (max-width: 600px) {
-  .contacto-form {
-    grid-template-columns: 1fr;
-  }
-  
-  .form-group.full-width {
-    grid-column: span 1;
-  }
-  
-  .form-actions {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  .info-grid {
-    grid-template-columns: 1fr;
-  }
-}
+</section>
 
 
 /* --- CONFIGURACIÓN GENERAL DEL FOOTER --- */
