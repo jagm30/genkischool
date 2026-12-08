@@ -246,116 +246,472 @@ a {
 }
 
 
-<section class="contacto-section">
+/* =========================================================
+   PARTE 1 — REEMPLAZA el bloque de contacto anterior
+   (el que pegaste de "contacto-nuevo.css", PARTE 1).
+   Va justo ANTES de "CONFIGURACIÓN GENERAL DEL FOOTER".
+   ========================================================= */
 
-  <div class="contacto-header">
-    <h1 class="contacto-titulo">CONTACTO</h1>
-    <span class="kanji-sub">お問い合わせ</span>
-    <p class="contacto-intro">Déjanos tus datos y te responderemos lo antes posible.</p>
-  </div>
+.contacto-section {
+  --bg-input: #f1f4f9;
+  --text-muted: #667085;
+  --line: #e6eaf2;
 
-  <div class="contacto-container">
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 70px 64px 90px;
+  box-sizing: border-box;
+}
 
-    <div class="contacto-main">
-      <form class="contacto-form">
-        <div class="form-group">
-          <label for="nombre">Nombre*</label>
-          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
-        </div>
+/* ---------- Encabezado centrado ---------- */
+.contacto-header {
+  position: relative;
+  text-align: center;
+  padding-bottom: 26px;
+  margin-bottom: 50px;
+}
 
-        <div class="form-group">
-          <label for="email">E-mail*</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
+.contacto-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--red-accent) 0 33%, var(--gold-accent) 33% 66%, var(--blue-primary) 66% 100%);
+}
 
-        <div class="form-group">
-          <label for="telefono">Teléfono</label>
-          <input type="tel" id="telefono" name="telefono" autocomplete="tel">
-        </div>
+.contacto-titulo {
+  color: var(--blue-primary);
+  font-size: clamp(2.2rem, 10vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1.05;
+  margin: 0;
+}
 
-        <div class="form-group">
-          <label for="nivel-interes">Nivel de interés</label>
-          <div class="select-wrapper">
-            <select id="nivel-interes" name="nivel-interes">
-              <option value="" disabled selected hidden>Selecciona una opción</option>
-              <option value="maternal">Maternal</option>
-              <option value="preescolar">Preescolar</option>
-              <option value="primaria">Primaria</option>
-              <option value="secundaria">Secundaria</option>
-            </select>
-          </div>
-        </div>
+.kanji-sub {
+  display: block;
+  color: var(--gold-accent);
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 6px;
+  margin-top: 8px;
+}
 
-        <div class="form-group full-width">
-          <label for="mensaje">Mensaje</label>
-          <textarea id="mensaje" name="mensaje" rows="5"></textarea>
-        </div>
+.contacto-intro {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 16px auto 0;
+}
 
-        <div class="form-actions full-width">
-          <button type="submit" class="btn-enviar">ENVIAR</button>
-          <span class="form-nota">*Campos obligatorios</span>
-        </div>
-      </form>
-    </div>
+/* ---------- Estructura: formulario + panel ---------- */
+.contacto-container {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+  margin-bottom: 40px;
+}
 
-    <aside class="info-panel">
-      <h2 class="info-panel-title">Datos de contacto</h2>
+.contacto-main,
+.info-panel {
+  min-width: 0;
+}
 
-      <div class="info-item">
-        <div class="info-icon">
-          <!-- Ubicación -->
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-          </svg>
-        </div>
-        <h3>Dirección</h3>
-        <p>Vicente Guerrero #520, Col. Castillo Tielmans, CP. 29070, Tuxtla Gutiérrez, Chiapas.</p>
-      </div>
+/* ---------- Formulario (tarjeta) ---------- */
+.contacto-form {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: min-content;
+  gap: 20px 24px;
+  padding: 40px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold-accent);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(25, 51, 117, 0.07);
+  box-sizing: border-box;
+}
 
-      <div class="info-item">
-        <div class="info-icon">
-          <!-- Teléfono -->
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
-          </svg>
-        </div>
-        <h3>Teléfono</h3>
-        <p><a href="tel:+529612074885">+52 961 207 4885</a></p>
-      </div>
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
 
-      <div class="info-item">
-        <div class="info-icon">
-          <!-- E-mail -->
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-          </svg>
-        </div>
-        <h3>E-mail</h3>
-        <p>
-          <a href="mailto:direccion@genkischool.edu.mx">direccion@genkischool.edu.mx</a><br>
-          <a href="mailto:contabilidad@genkischool.edu.mx">contabilidad@genkischool.edu.mx</a>
-        </p>
-      </div>
+.form-group.full-width,
+.form-actions.full-width {
+  grid-column: span 2;
+}
 
-      <div class="info-item">
-        <div class="info-icon">
-          <!-- Horario / Reloj -->
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
-          </svg>
-        </div>
-        <h3>Horario</h3>
-        <p>8:00 a.m. a 4:00 p.m.</p>
-      </div>
-    </aside>
+.form-group label {
+  color: var(--blue-primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
 
-  </div>
+.form-group input,
+.form-group textarea,
+.select-wrapper select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--dark-text);
+  background-color: var(--bg-input);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  padding: 13px 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
 
-  <div class="mapa-container">
-    <iframe title="Ubicación de Genki School en Tuxtla Gutiérrez" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7641.385781128578!2d-93.08256569999999!3d16.7421685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ed279f15555555%3A0x1b508ad0e81dd7c4!2sCOLEGIO%20JAPON%C3%89S%20GENKI%20SCHOOL!5e0!3m2!1ses!2smx!4v1784342388575!5m2!1ses!2smx" width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </div>
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
 
-</section>
+.form-group input:focus,
+.form-group textarea:focus,
+.select-wrapper select:focus {
+  background-color: var(--white);
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 0 4px rgba(212, 154, 23, 0.15);
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  display: block;
+  cursor: pointer;
+  padding-right: 40px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--blue-primary);
+  pointer-events: none;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 4px;
+}
+
+.btn-enviar {
+  background-color: var(--gold-accent);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 14px 38px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-enviar:hover {
+  background-color: var(--red-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(229, 36, 33, 0.25);
+}
+
+.form-nota {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Panel azul de información ---------- */
+.info-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 34px;
+  background: var(--blue-primary);
+  color: var(--white);
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 12px 30px rgba(25, 51, 117, 0.22);
+  box-sizing: border-box;
+}
+
+/* Círculos decorativos (bandera de Japón + acento dorado) */
+.info-panel::before,
+.info-panel::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.info-panel::before {
+  width: 150px;
+  height: 150px;
+  right: -70px;
+  bottom: -70px;
+  background: var(--red-accent);
+  opacity: 0.9;
+}
+
+.info-panel::after {
+  width: 30px;
+  height: 30px;
+  right: 50px;
+  bottom: 40px;
+  background: var(--gold-accent);
+  opacity: 0.9;
+}
+
+.info-panel-title {
+  color: var(--gold-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 0 0 14px;
+}
+
+.info-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 16px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.info-item:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-icon {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--gold-accent);
+}
+
+.info-item h3 {
+  color: var(--gold-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 2px 0 4px;
+}
+
+.info-item p {
+  color: var(--white);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  font-weight: 400;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.info-item a {
+  transition: color 0.25s ease;
+}
+
+.info-item a:hover {
+  color: var(--gold-accent);
+}
+
+/* ---------- Mapa ---------- */
+.mapa-container {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(25, 51, 117, 0.08);
+  line-height: 0;
+}
+
+.mapa-container iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 992px) {
+  .contacto-section {
+    padding: 50px 32px 64px;
+  }
+
+  .contacto-header {
+    margin-bottom: 36px;
+  }
+
+  .contacto-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .contacto-form {
+    height: auto;
+  }
+
+  .mapa-container iframe {
+    height: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contacto-section {
+    padding: 32px 18px 56px;
+  }
+
+  .contacto-header {
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+  }
+
+  .contacto-titulo {
+    letter-spacing: 1px;
+  }
+
+  .kanji-sub {
+    letter-spacing: 4px;
+  }
+
+  .contacto-intro {
+    font-size: 0.95rem;
+  }
+
+  .contacto-form {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+
+  .form-group.full-width,
+  .form-actions.full-width {
+    grid-column: span 1;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .select-wrapper select {
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .btn-enviar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .form-nota {
+    text-align: center;
+  }
+
+  .info-panel {
+    padding: 28px 22px;
+  }
+
+  .info-panel::before {
+    width: 160px;
+    height: 160px;
+    right: -60px;
+    bottom: -60px;
+  }
+
+  .info-panel::after {
+    display: none;
+  }
+
+  .mapa-container iframe {
+    height: 280px;
+  }
+}
+
+
+/* =========================================================
+   PARTE 2 — IGUAL QUE ANTES (si ya la pegaste, no la repitas)
+   Va al final del archivo, después de .social-btn.tiktok
+   ========================================================= */
+
+@media (min-width: 769px) {
+  .social-btn {
+    width: 58px;
+    height: 52px;
+    padding-left: 13px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .social-sidebar {
+    top: auto;
+    bottom: 18px;
+    right: 14px;
+    transform: none;
+  }
+
+  .social-btn {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 28px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .social-btn:hover {
+    transform: none;
+  }
+
+  .social-btn.facebook,
+  .social-btn.tiktok {
+    display: none;
+  }
+}
 
 
 /* --- CONFIGURACIÓN GENERAL DEL FOOTER --- */
