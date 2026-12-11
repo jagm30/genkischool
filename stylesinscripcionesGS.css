@@ -287,7 +287,17 @@ a {
 
 
 /* Inicia apartado Inscripciones */
-/* Variables de color y tipografía */
+/* =========================================================
+   INSCRIPCIONES — REEMPLAZA TODO EL BLOQUE
+   Desde:  /* Inicia apartado Inscripciones */
+   Hasta:  /* --- Termina apartado Inscripciones --- */
+   (incluye el :root con --color-primary, --color-accent, etc.,
+    que usa el banner azul).
+
+   Las reglas del banner CTA son idénticas a las que ya tenías.
+   ========================================================= */
+
+/* ---------- Variables (las usa el banner azul) ---------- */
 :root {
   --color-primary: #0b1a30;       /* Azul marino profundo */
   --color-accent: #d49a17;        /* Amarillo/Dorado principal */
@@ -298,90 +308,169 @@ a {
   --font-family: 'Montserrat', 'Segoe UI', sans-serif;
 }
 
-/* Contenedor Principal */
-.admissions-section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 40px 20px;
+/* ---------- Contenedor ---------- */
+.adm-section {
+  --adm-line: #e6eaf2;
+
   font-family: var(--font-family);
+  width: 100%;
+  background: var(--white);
   box-sizing: border-box;
 }
 
-/* Encabezado */
-.admissions-header {
+/* Mismo ancho útil que tenía el banner (1060px) + margen lateral que no toca
+   los botones flotantes */
+.adm-inner {
+  width: min(100% - 128px, 1060px);
+  margin: 0 auto;
+  padding-top: clamp(56px, 7vw, 100px);
+  padding-bottom: clamp(70px, 9vw, 120px);
+  box-sizing: border-box;
+}
+
+/* ---------- Encabezado ---------- */
+.adm-header {
+  position: relative;
   text-align: center;
-  margin-bottom: 40px;
+  padding-bottom: 28px;
+  margin-bottom: 56px;
 }
 
-.title-main {
-  color: var(--color-accent);
-  font-size: 3.8rem;
+.adm-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--red-accent) 0 33%, var(--gold-accent) 33% 66%, var(--blue-primary) 66% 100%);
+}
+
+.adm-title {
+  color: var(--blue-primary);
+  font-size: clamp(2rem, 9vw, 3.4rem);
   font-weight: 800;
-  letter-spacing: 1px;
-  margin: 0;
+  letter-spacing: 3px;
+  line-height: 1.1;
   text-transform: uppercase;
+  margin: 0;
 }
 
-.subtitle {
-  color: var(--color-primary);
-  font-size: 1.3rem;
+.adm-kanji {
+  display: block;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--gold-accent);
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
   font-weight: 700;
-  margin-top: -12px;
+  letter-spacing: 6px;
+  margin-top: 10px;
 }
 
-/* Grid de Pasos (4 Columnas) */
-.steps-grid {
+.adm-subtitle {
+  color: #4a5568;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 16px 0 0;
+}
+
+/* ---------- Pasos ---------- */
+.adm-steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-bottom: 50px;
+  gap: 22px;
+  margin-bottom: 60px;
 }
 
-.step-card {
+.adm-step {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--adm-line);
+  border-top: 4px solid var(--gold-accent);
+  border-radius: 14px;
+  padding: 30px 22px 28px;
+  box-shadow: 0 8px 24px rgba(25, 51, 117, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.icon-wrapper {
-  width: 180px;
-  height: 180px;
-  margin-bottom: 15px;
+.adm-step:nth-child(2) { border-top-color: var(--red-accent); }
+.adm-step:nth-child(3) { border-top-color: var(--blue-primary); }
+
+.adm-step:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(25, 51, 117, 0.14);
+}
+
+/* Número del paso */
+.adm-step-num {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  background: var(--blue-primary);
+  color: var(--white);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-.step-icon {
-  width: 100%;
-  height: 100%;
+.adm-step-icon {
+  width: 150px;
+  height: 150px;
+  margin: 6px auto 18px;
   object-fit: contain;
+  display: block;
 }
 
-.step-text {
-  font-size: 0.88rem;
-  color: var(--color-text-dark);
-  line-height: 1.35;
+.adm-step-body {
+  min-width: 0;
+}
+
+.adm-step-title {
+  color: var(--blue-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.adm-step-body p {
   margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #4a5568;
+  text-align: left;
 }
 
-.text-accent {
-  color: var(--color-red-accent);
-}
+.text-accent { color: var(--color-red-accent); }
+.text-navy   { color: var(--color-primary); }
 
-.text-navy {
-  color: var(--color-primary);
-}
-
-.phone-number {
+/* Teléfono de Admisiones */
+.adm-phone {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: rgba(212, 154, 23, 0.14);
+  color: var(--blue-primary);
+  font-size: 1rem;
   font-weight: 800;
-  color: var(--color-primary);
+  letter-spacing: 0.5px;
 }
 
-/* Banner CTA Azul */
+/* =========================================================
+   BANNER CTA AZUL — SIN CAMBIOS
+   ========================================================= */
 .cta-banner {
-  background: linear-gradient(to right, #0C2340, #193375); /* Degradado lineal de izquierda a derecha */
+  background: linear-gradient(to right, #0C2340, #193375);
   border-radius: 24px;
   display: flex;
   align-items: center;
@@ -399,7 +488,7 @@ a {
 }
 
 .cta-title {
-  color: var(--color-accent);
+  color: var(--gold-accent);
   font-size: 2.6rem;
   font-weight: 800;
   margin: 0 0 10px 0;
@@ -430,9 +519,13 @@ a {
   transition: background-color 0.25s ease, transform 0.2s ease;
   box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
+.cta-banner a.cta-button {
+  background-color: #39c24a;   /* verde WhatsApp original */
+  color: #FFFFFF;
+}
 
-.cta-button:hover {
-  background-color: #d49a17;
+.cta-banner a.cta-button:hover {
+  background-color: #d49a17;   /* dorado original al pasar el cursor */
   transform: translateY(-2px);
 }
 
@@ -441,7 +534,6 @@ a {
   height: 28px;
 }
 
-/* Área de Imagen Derecha */
 .cta-image-wrapper {
   width: 50%;
   display: flex;
@@ -457,13 +549,35 @@ a {
   object-fit: contain;
 }
 
-/* Responsividad (Tablets y Móviles) */
-@media (max-width: 900px) {
-  .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px 20px;
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Tablet: pasos en 2 columnas + banner (reglas originales) */
+@media (max-width: 992px) {
+  .adm-inner {
+    width: calc(100% - 64px);
+    padding-top: 48px;
+    padding-bottom: 72px;
   }
 
+  .adm-header {
+    margin-bottom: 44px;
+  }
+
+  .adm-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .adm-step-icon {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 900px) {
   .cta-banner {
     flex-direction: column;
     padding: 30px 20px 0 20px;
@@ -481,15 +595,73 @@ a {
   }
 }
 
-@media (max-width: 550px) {
-  .steps-grid {
+/* Móvil: tarjetas horizontales (icono a la izquierda, texto a la derecha) */
+@media (max-width: 600px) {
+  .adm-inner {
+    width: calc(100% - 40px);
+    padding-top: 32px;
+    padding-bottom: 60px;
+  }
+
+  .adm-header {
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+
+  .adm-title {
+    letter-spacing: 1px;
+  }
+
+  .adm-kanji {
+    letter-spacing: 4px;
+  }
+
+  .adm-subtitle {
+    font-size: 0.97rem;
+  }
+
+  .adm-steps {
     grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
   }
 
-  .title-main {
-    font-size: 2.1rem;
+  .adm-step {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    column-gap: 16px;
+    align-items: start;
+    padding: 20px 16px;
   }
 
+  .adm-step:hover {
+    transform: none;
+  }
+
+  .adm-step-num {
+    top: 10px;
+    left: 10px;
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .adm-step-icon {
+    width: 92px;
+    height: 92px;
+    margin: 8px 0 0;
+  }
+
+  .adm-step-title {
+    font-size: 1rem;
+  }
+
+  .adm-step-body p {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 550px) {
   .cta-title {
     font-size: 1.6rem;
   }
