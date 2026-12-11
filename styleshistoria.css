@@ -288,135 +288,379 @@ a {
 
 
 
-/* ==========================================
-   SECCIÓN QUIÉNES SOMOS
-   ========================================== */
+/* =========================================================
+   QUIÉNES SOMOS — VERSIÓN FINAL (autónoma)
 
-/* Variables de Color basadas en la imagen */
-:root {
-  --color-primary-blue: #0f2b7a;
-  --color-japanese-gold: #d99314;
-  --color-text-dark: #2b2b2b;
-  --color-text-muted: #555555;
-  --font-family-main: 'Montserrat', 'Montserrat', sans-serif;
-  --font-family-jp: 'Noto Sans JP', sans-serif;
-}
+   1) En styleshistoria.css BORRA todo lo de Quiénes Somos:
+      el bloque original y los parches anteriores
+      (reglas .about-us, .about-container, .about-header,
+       .title-main, .title-japanese, .about-content, .about-media,
+       .about-text, .about-timeline, .timeline-*, .fade-in-image).
+   2) Pega PARTE 1 en su lugar.
+   3) Pega PARTE 2 AL FINAL del archivo.
 
-/* Contenedor Principal */
-.about-us {
+   Escritorio:
+     [ imagen        ] [ tarjeta principal ]
+     [ tarjeta 2015  ] [ tarjeta 2020      ]
+     [        párrafo final (centrado)     ]
+
+   Móvil / tablet:
+     imagen → tarjeta principal → 2015 / 2020 → párrafo final
+   ========================================================= */
+
+/* =============== PARTE 1 =============== */
+
+.qs-section {
+  --qs-line: #e6eaf2;
+
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
   width: 100%;
-  padding: 60px 20px;
-  background-color: #ffffff;
-  /* Fondo sutil con patrón de olas tradicionales (seigaiha) si deseas simular el fondo */
-  background-image: radial-gradient(circle at 50% 50%, rgba(200, 200, 200, 0.08) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background: var(--white);
   box-sizing: border-box;
 }
 
-.about-container {
-  max-width: 1100px;
+/* Contenedor: ancho máximo, márgenes laterales (64px > botones flotantes de 58px)
+   y aire vertical generoso */
+.qs-inner {
+  width: min(100% - 128px, 1040px);
   margin: 0 auto;
+  padding-top: clamp(56px, 7vw, 100px);
+  padding-bottom: clamp(70px, 9vw, 130px);
+  box-sizing: border-box;
 }
 
-/* Header de la Sección */
-.about-header {
+/* ---------- Encabezado ---------- */
+.qs-header {
+  position: relative;
   text-align: center;
-  margin-bottom: 50px;
+  padding-bottom: 28px;
+  margin-bottom: 64px;
 }
 
-.title-main {
-  font-family: var(--font-family-main);
-  font-size: 4.5rem;
-  font-weight: 900;
-  color: var(--color-primary-blue);
-  letter-spacing: 2px;
+.qs-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--red-accent) 0 33%, var(--gold-accent) 33% 66%, var(--blue-primary) 66% 100%);
+}
+
+.qs-title {
+  color: var(--blue-primary);
+  font-size: clamp(2.2rem, 10vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 3px;
   line-height: 1.1;
-  margin: 0;
   text-transform: uppercase;
+  margin: 0;
 }
 
-.title-japanese {
+.qs-kanji {
   display: block;
-  font-family: var(--font-family-jp);
-  font-size: 3rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--gold-accent);
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
   font-weight: 700;
-  color: var(--color-japanese-gold);
-  margin-top: 3px;
+  letter-spacing: 6px;
+  margin-top: 10px;
 }
 
-/* Disposición en Grid/Flex para Imagen y Texto */
-.about-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 50px;
+/* ---------- Rejilla principal (móvil primero: una columna) ---------- */
+.qs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "media"
+    "highlight"
+    "timeline"
+    "closing";
+  gap: 28px;
+  align-items: start;
 }
 
-@media (min-width: 850px) {
-  .about-content {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-  }
-}
+.qs-media     { grid-area: media; }
+.qs-highlight { grid-area: highlight; }
+.qs-timeline  { grid-area: timeline; }
+.qs-closing   { grid-area: closing; }
 
-/* Lado Izquierdo - Imagen */
-.about-media {
-  flex: 1;
-  width: 100%;
-  max-width: 500px;
+/* Imagen */
+.qs-media {
   display: flex;
   justify-content: center;
+  min-width: 0;
 }
 
-.about-media img {
+.qs-media img {
+  display: block;
   width: 100%;
+  max-width: 440px;
   height: auto;
-  object-fit: contain;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.12));
+  animation: qsFadeUp 1s cubic-bezier(0.25, 1, 0.5, 1) both;
 }
 
-/* --- ANIMACIÓN DE APARICIÓN (Fade-In & Slide Up) --- */
-.fade-in-image {
-  animation: fadeInUp 3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-  opacity: 0;
+@keyframes qsFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
 }
 
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(30px) scale(0.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+@media (prefers-reduced-motion: reduce) {
+  .qs-media img { animation: none; }
 }
 
-/* Lado Derecho - Estilo de Texto Mejorado */
-.about-text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  font-family: var(--font-family-main);
-}
-
-.about-text p {
+/* Tarjeta principal */
+.qs-highlight {
   margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--color-text-muted);
-  text-align: justify;
+  padding: 28px 32px;
+  background: var(--light-bg);
+  border-left: 5px solid var(--gold-accent);
+  border-radius: 0 12px 12px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--dark-text);
+  text-align: left;
 }
 
-/* Estilo especial para el primer párrafo destacado */
-.about-text p.highlight-text {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--color-text-dark);
-  border-left: 4px solid var(--color-japanese-gold);
-  padding-left: 15px;
+/* Tarjetas de fechas */
+.qs-timeline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
 }
+
+.qs-card {
+  background: var(--white);
+  border: 1px solid var(--qs-line);
+  border-top: 4px solid var(--gold-accent);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(25, 51, 117, 0.07);
+}
+
+.qs-card:nth-child(2) {
+  border-top-color: var(--red-accent);
+}
+
+.qs-year {
+  display: block;
+  color: var(--blue-primary);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.qs-place {
+  display: block;
+  color: var(--gold-accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.qs-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4a5568;
+}
+
+/* Párrafo final */
+.qs-closing {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: #4a5568;
+  text-align: left;
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 993px) {
+
+  .qs-grid {
+    grid-template-columns: 1fr 1.1fr;
+    grid-template-areas:
+      "media    highlight"
+      "timeline timeline"
+      "closing  closing";
+    column-gap: 56px;
+    row-gap: 44px;
+  }
+
+  .qs-media,
+  .qs-highlight {
+    align-self: center;
+  }
+
+  /* Tarjetas anchas: año a la izquierda, texto a la derecha */
+  .qs-timeline {
+    gap: 24px;
+  }
+
+  .qs-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 24px;
+    align-items: center;
+    padding: 26px 30px;
+  }
+
+  .qs-year {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 2.6rem;
+  }
+
+  .qs-place {
+    align-self: end;
+    margin: 0 0 4px;
+  }
+
+  .qs-card p {
+    align-self: start;
+  }
+
+  .qs-closing {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 992px) {
+
+  .qs-inner {
+    width: calc(100% - 64px);
+    padding-top: 48px;
+    padding-bottom: 72px;
+  }
+
+  .qs-header {
+    margin-bottom: 44px;
+  }
+
+  .qs-grid {
+    max-width: 680px;
+    margin: 0 auto;
+    gap: 32px;
+  }
+
+  .qs-media img {
+    max-width: 400px;
+  }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+
+  .qs-inner {
+    width: calc(100% - 36px);
+    padding-top: 32px;
+    padding-bottom: 60px;
+  }
+
+  .qs-header {
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+
+  .qs-title {
+    letter-spacing: 1px;
+  }
+
+  .qs-kanji {
+    letter-spacing: 4px;
+  }
+
+  .qs-grid {
+    gap: 24px;
+  }
+
+  .qs-media img {
+    max-width: 320px;
+  }
+
+  .qs-highlight {
+    padding: 20px 18px;
+    font-size: 0.97rem;
+    line-height: 1.75;
+  }
+
+  .qs-closing {
+    font-size: 0.97rem;
+    line-height: 1.75;
+  }
+
+  .qs-timeline {
+    gap: 12px;
+  }
+
+  .qs-card {
+    padding: 18px 16px;
+  }
+
+  .qs-year {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .qs-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =============== PARTE 2 ===============
+   Pégalo AL FINAL de styleshistoria.css (después de .social-btn.tiktok
+   y del bloque de submenús móviles). Botones flotantes compactos.        */
+
+@media (min-width: 769px) {
+  .social-btn {
+    width: 58px;
+    height: 52px;
+    padding-left: 13px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .social-sidebar {
+    top: auto;
+    bottom: 18px;
+    right: 14px;
+    transform: none;
+  }
+
+  .social-btn {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 28px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .social-btn:hover {
+    transform: none;
+  }
+
+  .social-btn.facebook,
+  .social-btn.tiktok {
+    display: none;
+  }
+}
+
 /* --- Termina apartado Quiénes Somos --- */
 
 
