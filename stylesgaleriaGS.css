@@ -287,335 +287,545 @@ a {
 
 
 /* Inicia apartado Galería */
-/* ============================================ */
-/* ESTILOS DE LA GALERÍA DE COLEGIO */
-/* ============================================ */
+/* =========================================================
+   GALERÍA — PARTE 1
+   REEMPLAZA TODO EL BLOQUE
+   Desde:  /* Inicia apartado Galería */
+   Hasta:  /* --- Termina apartado Galeria --- */
+   ========================================================= */
 
-/* Variables de Color e Identidad Institucional */
-.colegio-galeria {
-  --primary: #1e3a8a;          /* Azul marino institucional */
-  --primary-light: #3b82f6;    /* Azul secundario */
-  --accent: #f59e0b;           /* Amarillo/Dorado educativo */
-  --bg-color: #f8fafc;         /* Fondo suave */
-  --card-bg: #ffffff;          /* Fondo blanco de tarjetas */
-  --text-main: #0f172a;        /* Texto principal */
-  --text-muted: #64748b;       /* Texto secundario */
-  --radius-card: 16px;
-  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.gl-section {
+  --gl-line: #e6eaf2;
 
-  padding: 90px 20px;
-  background-color: var(--bg-color);
-  font-family: Montserrat, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  background: var(--light-bg);
+  color: var(--dark-text);
+  width: 100%;
   box-sizing: border-box;
 }
 
-.colegio-galeria *, 
-.colegio-galeria *::before, 
-.colegio-galeria *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-/* Contenedor Principal */
-.galeria-container {
-  max-width: 1200px;
+/* Márgenes laterales (64px) mayores que los botones flotantes (58px) */
+.gl-inner {
+  width: min(100% - 128px, 1160px);
   margin: 0 auto;
+  padding-top: clamp(56px, 7vw, 100px);
+  padding-bottom: clamp(70px, 9vw, 120px);
+  box-sizing: border-box;
 }
 
-/* Encabezado */
-.galeria-header {
+/* ---------- Encabezado ---------- */
+.gl-header {
+  position: relative;
   text-align: center;
-  max-width: 650px;
-  margin: 0 auto 40px auto;
+  max-width: 780px;
+  margin: 0 auto 44px;
+  padding-bottom: 30px;
 }
 
-.galeria-badge {
+.gl-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--red-accent) 0 33%, var(--gold-accent) 33% 66%, var(--blue-primary) 66% 100%);
+}
+
+.gl-badge {
   display: inline-block;
   padding: 6px 16px;
-  background-color: rgba(30, 58, 138, 0.08);
-  color: var(--primary);
-  font-weight: 600;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-radius: 30px;
-  margin-bottom: 12px;
-}
-
-.galeria-titulo {
-  font-size: 3.4rem;
-  color: #d49a17;
-  font-weight: 800;
-  line-height: 1.25;
   margin-bottom: 14px;
+  border-radius: 50px;
+  background: rgba(212, 154, 23, 0.14);
+  color: var(--blue-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-.galeria-subtitulo {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  line-height: 1.6;
+.gl-title {
+  color: var(--blue-primary);
+  font-size: clamp(1.7rem, 7vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  margin: 0;
 }
 
-/* Botones de Filtro */
-.galeria-filtros {
+.gl-kanji {
+  display: block;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--gold-accent);
+  font-size: clamp(1.2rem, 5vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 5px;
+  margin-top: 10px;
+}
+
+.gl-subtitle {
+  color: #4a5568;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  margin: 16px 0 0;
+}
+
+/* ---------- Filtros ---------- */
+.gl-filters {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 45px;
+  margin-bottom: 16px;
 }
 
-.filtro-btn {
-  background-color: transparent;
-  border: 1.5px solid #cbd5e1;
-  color: var(--text-muted);
+.gl-filter {
+  font-family: inherit;
+  background: var(--white);
+  border: 1.5px solid #d5dbe6;
+  color: #4a5568;
   padding: 10px 22px;
-  border-radius: 30px;
-  font-size: 0.95rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: var(--transition-smooth);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.filtro-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+.gl-filter:hover {
+  border-color: var(--blue-primary);
+  color: var(--blue-primary);
 }
 
-.filtro-btn.active {
-  background-color: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+.gl-filter.is-active {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(25, 51, 117, 0.25);
 }
 
-/* Grid de Imágenes */
-.galeria-grid {
+.gl-filter:focus-visible {
+  outline: 3px solid var(--gold-accent);
+  outline-offset: 2px;
+}
+
+.gl-count {
+  text-align: center;
+  color: #667085;
+  font-size: 0.85rem;
+  margin: 0 0 32px;
+}
+
+/* ---------- Rejilla ---------- */
+.gl-grid {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
 }
 
-/* Animación de Revelado al Hacer Scroll */
-.scroll-reveal {
+@media (min-width: 640px) {
+  .gl-grid { gap: 22px; }
+}
+
+@media (min-width: 1024px) {
+  .gl-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+.gl-item[hidden] {
+  display: none;
+}
+
+/* Aparición al hacer scroll (la clase .reveal la agrega el JS,
+   así que sin JavaScript todo se ve normal) */
+.gl-item.reveal {
   opacity: 0;
-  transform: translateY(35px);
+  transform: translateY(28px);
   transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.scroll-reveal.is-visible {
+.gl-item.reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* Tarjeta Individual */
-.galeria-item {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+/* Animación al cambiar de filtro */
+.gl-item.gl-pop {
+  animation: glPop 0.35s ease;
 }
 
-.galeria-card {
+@keyframes glPop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Tarjeta ---------- */
+.gl-card {
   position: relative;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  background-color: var(--card-bg);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
-  cursor: pointer;
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #e2e8f0;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(25, 51, 117, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.galeria-card img {
+.gl-card img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.galeria-card:hover img {
-  transform: scale(1.08);
+.gl-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(25, 51, 117, 0.18);
 }
 
-/* Overlay al pasar el cursor */
-.galeria-overlay {
+.gl-card:hover img,
+.gl-card:focus-visible img {
+  transform: scale(1.07);
+}
+
+.gl-card:focus-visible {
+  outline: 3px solid var(--gold-accent);
+  outline-offset: 3px;
+}
+
+/* Texto sobre la imagen */
+.gl-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 24px;
-  color: #ffffff;
+  gap: 6px;
+  padding: 22px;
+  color: var(--white);
+  background: linear-gradient(to top, rgba(11, 26, 48, 0.88) 0%, rgba(11, 26, 48, 0.25) 55%, transparent 100%);
   opacity: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
 }
 
-.galeria-card:hover .galeria-overlay {
+.gl-card:hover .gl-overlay,
+.gl-card:focus-visible .gl-overlay {
   opacity: 1;
 }
 
-.card-categoria {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--accent);
+.gl-cat {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: var(--gold-accent);
+  color: var(--white);
+  font-size: 0.68rem;
   font-weight: 700;
-  margin-bottom: 4px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
 }
 
-.card-titulo {
-  font-size: 1.2rem;
+.gl-name {
+  font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
-.btn-zoom {
+.gl-zoom {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: #ffffff;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: translateY(-10px);
-  transition: var(--transition-smooth);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.galeria-card:hover .btn-zoom {
-  transform: translateY(0);
+.gl-card:hover .gl-zoom,
+.gl-card:focus-visible .gl-zoom {
+  opacity: 1;
+  transform: none;
 }
 
-/* ============================================ */
-/* LIGHTBOX (PANTALLA COMPLETA) */
-/* ============================================ */
+/* Pantallas táctiles: no existe hover, así que el nombre se ve siempre */
+@media (hover: none) {
+  .gl-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(11, 26, 48, 0.82) 0%, rgba(11, 26, 48, 0) 55%);
+  }
 
-.galeria-lightbox {
+  .gl-zoom { display: none; }
+  .gl-card:hover { transform: none; }
+}
+
+/* =========================================================
+   VISOR A PANTALLA COMPLETA (lightbox)
+   ========================================================= */
+.gl-lightbox {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(10px);
   z-index: 99999;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 64px 90px;
+  background: rgba(11, 26, 48, 0.95);
+  backdrop-filter: blur(10px);
   opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  box-sizing: border-box;
 }
 
-.galeria-lightbox.active {
+.gl-lightbox.is-open {
   opacity: 1;
-  pointer-events: auto;
+  visibility: visible;
 }
 
-.lightbox-contenido {
-  position: relative;
-  max-width: 90vw;
-  max-height: 85vh;
+.gl-figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 16px;
 }
 
-.lightbox-contenido img {
+.gl-figure img {
+  display: block;
   max-width: 100%;
-  max-height: 75vh;
+  max-height: calc(100vh - 210px);
   object-fit: contain;
   border-radius: 12px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  transform: scale(0.92);
+  transform: scale(0.94);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.galeria-lightbox.active .lightbox-contenido img {
-  transform: scale(1);
+@supports (height: 100dvh) {
+  .gl-figure img { max-height: calc(100dvh - 210px); }
 }
 
-.lightbox-caption {
-  margin-top: 18px;
+.gl-lightbox.is-open .gl-figure img {
+  transform: none;
+}
+
+.gl-figcaption {
   text-align: center;
-  color: #ffffff;
+  color: var(--white);
 }
 
-.lightbox-tag {
+.gl-lb-cat {
   display: inline-block;
-  font-size: 0.8rem;
-  color: var(--accent);
+  padding: 3px 12px;
+  border-radius: 50px;
+  background: var(--gold-accent);
+  font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  margin-bottom: 4px;
 }
 
-.lightbox-title {
-  font-size: 1.3rem;
-  font-weight: 600;
+.gl-lb-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 8px 0 2px;
 }
 
-/* Botones de Control del Lightbox */
-.lightbox-btn {
+.gl-lb-count {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.gl-lb-btn {
   position: absolute;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  cursor: pointer;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: var(--transition-smooth);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
-.lightbox-btn:hover {
+.gl-lb-btn:hover {
   background: rgba(255, 255, 255, 0.3);
 }
 
-.lightbox-cerrar {
-  top: 25px;
-  right: 25px;
-  width: 48px;
-  height: 48px;
-  font-size: 1.8rem;
+.gl-lb-btn:focus-visible {
+  outline: 3px solid var(--gold-accent);
+  outline-offset: 3px;
 }
 
-.lightbox-prev,
-.lightbox-next {
-  top: 50%;
-  transform: translateY(-50%);
-  width: 52px;
-  height: 52px;
-  font-size: 1.4rem;
+.gl-lb-btn svg {
+  width: 22px;
+  height: 22px;
 }
 
-.lightbox-prev { left: 25px; }
-.lightbox-next { right: 25px; }
+.gl-lb-close { top: 20px; right: 20px; }
+.gl-lb-prev  { left: 20px;  top: 50%; transform: translateY(-50%); }
+.gl-lb-next  { right: 20px; top: 50%; transform: translateY(-50%); }
 
-/* ============================================ */
-/* RESPONSIVO */
-/* ============================================ */
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 768px) {
+  .gl-inner {
+    width: calc(100% - 40px);
+    padding-top: 40px;
+    padding-bottom: 64px;
+  }
+
+  .gl-header {
+    margin-bottom: 34px;
+    padding-bottom: 24px;
+  }
+
+  /* Flechas abajo, para no tapar la foto */
+  .gl-lightbox {
+    padding: 64px 12px 96px;
+  }
+
+  .gl-lb-prev,
+  .gl-lb-next {
+    top: auto;
+    bottom: 22px;
+    transform: none;
+  }
+
+  .gl-lb-prev { left: calc(50% - 64px); }
+  .gl-lb-next { right: calc(50% - 64px); }
+
+  .gl-lb-close { top: 14px; right: 14px; }
+}
+
+@media (max-width: 600px) {
+  .gl-title { letter-spacing: 1px; }
+  .gl-kanji { letter-spacing: 3px; }
+  .gl-subtitle { font-size: 0.97rem; }
+
+  /* Filtros en una sola fila con desplazamiento horizontal */
+  .gl-filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin: 0 -20px 12px;
+    padding: 4px 20px 8px;
+    scrollbar-width: none;
+  }
+
+  .gl-filters::-webkit-scrollbar { display: none; }
+
+  .gl-filter {
+    flex-shrink: 0;
+    padding: 9px 18px;
+    font-size: 0.85rem;
+  }
+
+  .gl-count { margin-bottom: 22px; }
+
+  /* Tarjetas compactas: solo el nombre */
+  .gl-card { border-radius: 12px; }
+
+  .gl-overlay {
+    padding: 10px 12px;
+    gap: 0;
+  }
+
+  .gl-cat { display: none; }
+
+  .gl-name {
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-item.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .gl-item.gl-pop { animation: none; }
+  .gl-card,
+  .gl-card img { transition: none; }
+}
+/* --- Termina apartado Galeria --- */
+
+
+/* =========================================================
+   PARTE 2 — PÉGALO AL FINAL de stylesgaleriaGS.css
+   (después de .social-btn.tiktok y del bloque de submenús móviles)
+   ========================================================= */
+
+@media (min-width: 769px) {
+  .social-btn {
+    width: 58px;
+    height: 52px;
+    padding-left: 13px;
+    font-size: 28px;
+  }
+}
 
 @media (max-width: 768px) {
-  .colegio-galeria {
-    padding: 60px 16px;
+  .social-sidebar {
+    top: auto;
+    bottom: 18px;
+    right: 14px;
+    transform: none;
   }
 
-  .galeria-titulo {
-    font-size: 1.8rem;
+  .social-btn {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 28px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
   }
 
-  .galeria-grid {
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 18px;
+  .social-btn:hover {
+    transform: none;
   }
 
-  .lightbox-prev { left: 10px; }
-  .lightbox-next { right: 10px; }
-  .lightbox-cerrar { top: 15px; right: 15px; }
+  .social-btn.facebook,
+  .social-btn.tiktok {
+    display: none;
+  }
 }
 /* --- Termina apartado Galeria --- */
 
