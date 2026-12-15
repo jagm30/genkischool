@@ -88,431 +88,363 @@
 <!-- ============================================ -->
 <!-- SECCIÓN DE GALERÍA INSTITUCIONAL -->
 <!-- ============================================ -->
-<section class="colegio-galeria" id="galeria">
-  <div class="galeria-container">
-    
+
+<section class="gl-section" id="galeria">
+  <div class="gl-inner">
+
     <!-- Encabezado -->
-    <div class="galeria-header scroll-reveal">
-      <span class="galeria-badge">Nuestra Comunidad</span>
-      <h2 class="galeria-titulo">VIDA ESCOLAR E INSTALACIONES</h2>
-      <p class="galeria-subtitulo">
+    <div class="gl-header">
+      <span class="gl-badge">Nuestra Comunidad</span>
+      <h1 class="gl-title">Vida escolar e instalaciones</h1>
+      <span class="gl-kanji" lang="ja">フォトギャラリー</span>
+      <p class="gl-subtitle">
         Explora los espacios, eventos y actividades cotidianas que forman a nuestros estudiantes.
       </p>
     </div>
 
-    <!-- Filtros de Categoría -->
-    <div class="galeria-filtros scroll-reveal">
-      <button class="filtro-btn active" data-filter="all">Todos</button>
-      <button class="filtro-btn" data-filter="instalaciones">Instalaciones</button>
-      <button class="filtro-btn" data-filter="academico">Académico</button>
-      <button class="filtro-btn" data-filter="deportes">Deportes</button>
-      <button class="filtro-btn" data-filter="arte">Arte y Cultura</button>
+    <!-- Filtros -->
+    <div class="gl-filters" role="group" aria-label="Filtrar fotos por categoría">
+      <button class="gl-filter is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+      <button class="gl-filter" type="button" data-filter="instalaciones" aria-pressed="false">Instalaciones</button>
+      <button class="gl-filter" type="button" data-filter="academico" aria-pressed="false">Académico</button>
+      <button class="gl-filter" type="button" data-filter="deportes" aria-pressed="false">Deportes</button>
+      <button class="gl-filter" type="button" data-filter="arte" aria-pressed="false">Arte y Cultura</button>
     </div>
+    <p class="gl-count" id="glCount" aria-live="polite">18 fotos</p>
 
-    <!-- Rejilla de Imágenes -->
-    <div class="galeria-grid">
-      
-      <!-- Item 1 -->
-      <div class="galeria-item scroll-reveal" data-category="instalaciones">
-        <div class="galeria-card">
-          <img src="Cancha1.jpeg" alt="Campus Principal y Áreas Verdes" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Instalaciones</span>
-            <h3 class="card-titulo">Cancha de Primaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+    <!--
+      CÓMO AGREGAR UNA FOTO: copia uno de los <li class="gl-item"> de abajo, cambia
+      data-category (instalaciones | academico | deportes | arte), el nombre del archivo,
+      el alt, la categoría visible y el título.
+    -->
+    <ul class="gl-grid" id="glGrid">
 
-      <!-- Item 2 -->
-      <div class="galeria-item scroll-reveal" data-category="instalaciones">
-        <div class="galeria-card">
-          <img src="Preesco1.jpeg" alt="Laboratorio de Ciencias" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Instalaciones</span>
-            <h3 class="card-titulo">Juegos de Preescolar</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="instalaciones">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Cancha de Primaria">
+          <img src="Cancha1.jpeg" alt="Cancha de Primaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Instalaciones</span><span class="gl-name">Cancha de Primaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 3 -->
-      <div class="galeria-item scroll-reveal" data-category="instalaciones">
-        <div class="galeria-card">
-          <img src="Palacio1.jpeg" alt="Torneo Escolar de Fútbol" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Instalaciones</span>
-            <h3 class="card-titulo">Palacio de los Dragones</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="instalaciones">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Juegos de Preescolar">
+          <img src="Preesco1.jpeg" alt="Juegos de Preescolar" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Instalaciones</span><span class="gl-name">Juegos de Preescolar</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 4 -->
-      <div class="galeria-item scroll-reveal" data-category="academico">
-        <div class="galeria-card">
-          <img src="Secu3.jpeg" alt="Taller de Artes Plásticas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Académico</span>
-            <h3 class="card-titulo">Laboratorio de Secundaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="instalaciones">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Palacio de los Dragones">
+          <img src="Palacio1.jpeg" alt="Palacio de los Dragones" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Instalaciones</span><span class="gl-name">Palacio de los Dragones</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 5 -->
-      <div class="galeria-item scroll-reveal" data-category="arte">
-        <div class="galeria-card">
-          <img src="Maternal1.jpeg" alt="Biblioteca Central" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Arte y cultura</span>
-            <h3 class="card-titulo">Actividad Maternal</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="academico">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Laboratorio de Secundaria">
+          <img src="Secu3.jpeg" alt="Laboratorio de Secundaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Académico</span><span class="gl-name">Laboratorio de Secundaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 6 -->
-      <div class="galeria-item scroll-reveal" data-category="arte">
-        <div class="galeria-card">
-          <img src="Cultura3.jpeg" alt="Aulas Tecnológicas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Arte y Cultura</span>
-            <h3 class="card-titulo">Torneo de Karate</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="arte">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Actividad Maternal">
+          <img src="Maternal1.jpeg" alt="Actividad Maternal" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Arte y Cultura</span><span class="gl-name">Actividad Maternal</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-           <!-- Item 7 -->
-      <div class="galeria-item scroll-reveal" data-category="academico">
-        <div class="galeria-card">
-          <img src="Cultura1.jpeg" alt="Taller de Artes Plásticas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Académico</span>
-            <h3 class="card-titulo">Experimentando</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="arte">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Torneo de Karate">
+          <img src="Cultura3.jpeg" alt="Torneo de Karate" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Arte y Cultura</span><span class="gl-name">Torneo de Karate</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 8 -->
-      <div class="galeria-item scroll-reveal" data-category="deportes">
-        <div class="galeria-card">
-          <img src="Futbol1.jpeg" alt="Biblioteca Central" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Deportes</span>
-            <h3 class="card-titulo">Cancha de Primaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="academico">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Experimentando">
+          <img src="Cultura1.jpeg" alt="Experimentando" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Académico</span><span class="gl-name">Experimentando</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 9 -->
-      <div class="galeria-item scroll-reveal" data-category="instalaciones">
-        <div class="galeria-card">
-          <img src="Palacio2.jpeg" alt="Aulas Tecnológicas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Instalaciones</span>
-            <h3 class="card-titulo">Palacio de los Dragones</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="deportes">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Cancha de Primaria">
+          <img src="Futbol1.jpeg" alt="Cancha de Primaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Deportes</span><span class="gl-name">Cancha de Primaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-           <!-- Item 10 -->
-      <div class="galeria-item scroll-reveal" data-category="deportes">
-        <div class="galeria-card">
-          <img src="Futbol2.jpeg" alt="Taller de Artes Plásticas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Deportes</span>
-            <h3 class="card-titulo">Cancha de Primaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="instalaciones">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Palacio de los Dragones">
+          <img src="Palacio2.jpeg" alt="Palacio de los Dragones" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Instalaciones</span><span class="gl-name">Palacio de los Dragones</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 11 -->
-      <div class="galeria-item scroll-reveal" data-category="instalaciones">
-        <div class="galeria-card">
-          <img src="Cancha2.jpeg" alt="Biblioteca Central" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Instalaciones</span>
-            <h3 class="card-titulo">Cancha de Primaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="deportes">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Cancha de Primaria">
+          <img src="Futbol2.jpeg" alt="Cancha de Primaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Deportes</span><span class="gl-name">Cancha de Primaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 12 -->
-      <div class="galeria-item scroll-reveal" data-category="deportes">
-        <div class="galeria-card">
-          <img src="Futbol3.jpeg" alt="Aulas Tecnológicas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Deportes</span>
-            <h3 class="card-titulo">Cancha de Primaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="instalaciones">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Cancha de Primaria">
+          <img src="Cancha2.jpeg" alt="Cancha de Primaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Instalaciones</span><span class="gl-name">Cancha de Primaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-           <!-- Item 13 -->
-      <div class="galeria-item scroll-reveal" data-category="academico">
-        <div class="galeria-card">
-          <img src="Secu2.jpeg" alt="Taller de Artes Plásticas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Académico</span>
-            <h3 class="card-titulo">Laboratorio de Secundaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="deportes">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Cancha de Primaria">
+          <img src="Futbol3.jpeg" alt="Cancha de Primaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Deportes</span><span class="gl-name">Cancha de Primaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 14 -->
-      <div class="galeria-item scroll-reveal" data-category="arte">
-        <div class="galeria-card">
-          <img src="Cultura2.jpeg" alt="Biblioteca Central" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Arte y Cultura</span>
-            <h3 class="card-titulo">Torneo de Karate</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="academico">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Laboratorio de Secundaria">
+          <img src="Secu2.jpeg" alt="Laboratorio de Secundaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Académico</span><span class="gl-name">Laboratorio de Secundaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 15 -->
-      <div class="galeria-item scroll-reveal" data-category="instalaciones">
-        <div class="galeria-card">
-          <img src="Secu1.jpeg" alt="Aulas Tecnológicas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Instalaciones</span>
-            <h3 class="card-titulo">Comedor de Secundaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="arte">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Torneo de Karate">
+          <img src="Cultura2.jpeg" alt="Torneo de Karate" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Arte y Cultura</span><span class="gl-name">Torneo de Karate</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-           <!-- Item 16 -->
-      <div class="galeria-item scroll-reveal" data-category="arte">
-        <div class="galeria-card">
-          <img src="Cultura4.jpeg" alt="Taller de Artes Plásticas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Arte y Cultura</span>
-            <h3 class="card-titulo">Torneo de Karate</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="instalaciones">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Comedor de Secundaria">
+          <img src="Secu1.jpeg" alt="Comedor de Secundaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Instalaciones</span><span class="gl-name">Comedor de Secundaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 17 -->
-      <div class="galeria-item scroll-reveal" data-category="instalaciones">
-        <div class="galeria-card">
-          <img src="Secu4.jpeg" alt="Biblioteca Central" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Instalaciones</span>
-            <h3 class="card-titulo">Salón de Secundaria</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="arte">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Torneo de Karate">
+          <img src="Cultura4.jpeg" alt="Torneo de Karate" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Arte y Cultura</span><span class="gl-name">Torneo de Karate</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-      <!-- Item 18 -->
-      <div class="galeria-item scroll-reveal" data-category="arte">
-        <div class="galeria-card">
-          <img src="Maternal2.jpeg" alt="Aulas Tecnológicas" loading="lazy">
-          <div class="galeria-overlay">
-            <span class="card-categoria">Arte y Cultura</span>
-            <h3 class="card-titulo">Actividad Maternal</h3>
-            <button class="btn-zoom" aria-label="Ampliar imagen">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <li class="gl-item" data-category="instalaciones">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Salón de Secundaria">
+          <img src="Secu4.jpeg" alt="Salón de Secundaria" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Instalaciones</span><span class="gl-name">Salón de Secundaria</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
 
-    </div>
+      <li class="gl-item" data-category="arte">
+        <button class="gl-card" type="button" aria-label="Ampliar imagen: Actividad Maternal">
+          <img src="Maternal2.jpeg" alt="Actividad Maternal" loading="lazy" decoding="async">
+          <span class="gl-overlay"><span class="gl-cat">Arte y Cultura</span><span class="gl-name">Actividad Maternal</span></span>
+          <span class="gl-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M14 10l6-6M9 21H3v-6M10 14l-6 6"/></svg></span>
+        </button>
+      </li>
+
+    </ul>
   </div>
-    
 
-  <!-- LIGHTBOX / VENTANA PANTALLA COMPLETA -->
-  <div class="galeria-lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-btn lightbox-cerrar" id="lightboxClose" aria-label="Cerrar">&times;</button>
-    <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Anterior">&#10094;</button>
-    <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Siguiente">&#10095;</button>
-    
-    <div class="lightbox-contenido">
-      <img id="lightboxImg" src="" alt="Vista previa en pantalla completa">
-      <div class="lightbox-caption">
-        <span id="lightboxCategoria" class="lightbox-tag"></span>
-        <h4 id="lightboxTitulo" class="lightbox-title"></h4>
-      </div>
-    </div>
+  <!-- Visor a pantalla completa -->
+  <div class="gl-lightbox" id="glLightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes" aria-hidden="true">
+    <button class="gl-lb-btn gl-lb-close" id="glClose" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="gl-lb-btn gl-lb-prev" id="glPrev" type="button" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="gl-lb-btn gl-lb-next" id="glNext" type="button" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <figure class="gl-figure">
+      <img id="glLbImg" src="" alt="">
+      <figcaption class="gl-figcaption">
+        <span class="gl-lb-cat" id="glLbCat"></span>
+        <h2 class="gl-lb-title" id="glLbTitle"></h2>
+        <p class="gl-lb-count" id="glLbCount"></p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- LÓGICA JAVASCRIPT (REVEAL ON SCROLL & LIGHTBOX) -->
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    // 1. Animación de revelado al hacer scroll
-    const revealElements = document.querySelectorAll('.scroll-reveal');
-    const observerOptions = {
-      root: null,
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
-    };
+  (function () {
+    var grid = document.getElementById('glGrid');
+    if (!grid) return;
 
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
+    var items = Array.prototype.slice.call(grid.querySelectorAll('.gl-item'));
+    var filters = document.querySelectorAll('.gl-filter');
+    var countEl = document.getElementById('glCount');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* 1. Aparición al hacer scroll (si algo falla, las fotos se ven igual) */
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      var io = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      items.forEach(function (el, i) {
+        el.classList.add('reveal');
+        el.style.transitionDelay = ((i % 3) * 80) + 'ms';
+        io.observe(el);
+      });
+    }
+
+    /* 2. Filtros por categoría */
+    function applyFilter(value) {
+      var shown = 0;
+      items.forEach(function (el) {
+        var show = value === 'all' || el.dataset.category === value;
+        el.hidden = !show;
+        if (show) {
+          shown++;
+          el.classList.add('is-visible');
+          el.classList.remove('gl-pop');
+          void el.offsetWidth;            // reinicia la animación
+          el.classList.add('gl-pop');
         }
       });
-    }, observerOptions);
-
-    revealElements.forEach(el => observer.observe(el));
-
-    // 2. Funcionalidad de Lightbox (Pantalla Completa)
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxTitulo = document.getElementById('lightboxTitulo');
-    const lightboxCategoria = document.getElementById('lightboxCategoria');
-    const closeBtn = document.getElementById('lightboxClose');
-    const prevBtn = document.getElementById('lightboxPrev');
-    const nextBtn = document.getElementById('lightboxNext');
-
-    let currentVisibleItems = [];
-    let currentIndex = 0;
-
-    function getVisibleItems() {
-      return Array.from(document.querySelectorAll('.galeria-item')).filter(
-        item => item.style.display !== 'none'
-      );
+      countEl.textContent = shown + (shown === 1 ? ' foto' : ' fotos');
     }
 
-    function updateLightboxContent(index) {
-      currentVisibleItems = getVisibleItems();
-      if (currentVisibleItems.length === 0) return;
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        filters.forEach(function (b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+        applyFilter(btn.dataset.filter);
+      });
+    });
 
-      if (index < 0) index = currentVisibleItems.length - 1;
-      if (index >= currentVisibleItems.length) index = 0;
-      currentIndex = index;
+    /* 3. Visor a pantalla completa */
+    var lb = document.getElementById('glLightbox');
+    var lbImg = document.getElementById('glLbImg');
+    var lbCat = document.getElementById('glLbCat');
+    var lbTitle = document.getElementById('glLbTitle');
+    var lbCount = document.getElementById('glLbCount');
+    var btnClose = document.getElementById('glClose');
+    var btnPrev = document.getElementById('glPrev');
+    var btnNext = document.getElementById('glNext');
 
-      const item = currentVisibleItems[currentIndex];
-      const img = item.querySelector('img');
-      const title = item.querySelector('.card-titulo').textContent;
-      const category = item.querySelector('.card-categoria').textContent;
+    var visible = [];
+    var index = 0;
+    var lastFocus = null;
 
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightboxTitulo.textContent = title;
-      lightboxCategoria.textContent = category;
+    function getVisible() {
+      return items.filter(function (el) { return !el.hidden; });
     }
 
-    function openLightbox(index) {
-      updateLightboxContent(index);
-      lightbox.classList.add('active');
-      lightbox.setAttribute('aria-hidden', 'false');
+    function show(i) {
+      if (!visible.length) return;
+      index = (i + visible.length) % visible.length;
+
+      var el = visible[index];
+      var img = el.querySelector('img');
+
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbCat.textContent = el.querySelector('.gl-cat').textContent;
+      lbTitle.textContent = el.querySelector('.gl-name').textContent;
+      lbCount.textContent = (index + 1) + ' / ' + visible.length;
+
+      // Precarga las fotos vecinas para que el cambio sea instantáneo
+      [1, -1].forEach(function (d) {
+        var neighbour = visible[(index + d + visible.length) % visible.length].querySelector('img');
+        (new Image()).src = neighbour.currentSrc || neighbour.src;
+      });
+    }
+
+    function openLightbox(i) {
+      lastFocus = document.activeElement;
+      show(i);
+      lb.classList.add('is-open');
+      lb.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      btnClose.focus();
     }
 
     function closeLightbox() {
-      lightbox.classList.remove('active');
-      lightbox.setAttribute('aria-hidden', 'true');
+      lb.classList.remove('is-open');
+      lb.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
     }
 
-    // Eventos en tarjetas
-    document.querySelectorAll('.galeria-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const parentItem = card.closest('.galeria-item');
-        const items = getVisibleItems();
-        const index = items.indexOf(parentItem);
-        if (index !== -1) openLightbox(index);
-      });
+    grid.addEventListener('click', function (e) {
+      var card = e.target.closest('.gl-card');
+      if (!card) return;
+      visible = getVisible();
+      var i = visible.indexOf(card.closest('.gl-item'));
+      if (i !== -1) openLightbox(i);
     });
 
-    closeBtn.addEventListener('click', closeLightbox);
-    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); updateLightboxContent(currentIndex + 1); });
-    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); updateLightboxContent(currentIndex - 1); });
+    btnClose.addEventListener('click', closeLightbox);
+    btnNext.addEventListener('click', function () { show(index + 1); });
+    btnPrev.addEventListener('click', function () { show(index - 1); });
 
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox || e.target.classList.contains('lightbox-contenido')) {
-        closeLightbox();
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('is-open')) return;
+
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'ArrowLeft') show(index - 1);
+
+      // Mantiene el foco dentro del visor
+      if (e.key === 'Tab') {
+        var f = [btnClose, btnPrev, btnNext];
+        var pos = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(pos + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
       }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('active')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') updateLightboxContent(currentIndex + 1);
-      if (e.key === 'ArrowLeft') updateLightboxContent(currentIndex - 1);
+    // Deslizar con el dedo en el celular
+    var startX = null;
+    lb.addEventListener('touchstart', function (e) {
+      startX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    lb.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      startX = null;
     });
-
-    // 3. Filtros por categoría
-    const filterBtns = document.querySelectorAll('.filtro-btn');
-    const items = document.querySelectorAll('.galeria-item');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filterValue = btn.getAttribute('data-filter');
-
-        items.forEach(item => {
-          const category = item.getAttribute('data-category');
-          if (filterValue === 'all' || category === filterValue) {
-            item.style.display = 'block';
-            setTimeout(() => {
-              item.style.opacity = '1';
-              item.style.transform = 'translateY(0) scale(1)';
-            }, 50);
-          } else {
-            item.style.opacity = '0';
-            item.style.transform = 'scale(0.9)';
-            setTimeout(() => {
-              item.style.display = 'none';
-            }, 250);
-          }
-        });
-      });
-    });
-  });
+  })();
 </script>
     
 
