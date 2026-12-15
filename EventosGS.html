@@ -86,143 +86,158 @@
 
     
  <!-- SECCIÓN DE VIDEOS INSTITUCIONALES -->
-<section class="school-videos-section">
-  <div class="video-gallery-container">
-    
-    <div class="video-gallery-header">
-      <span class="section-badge">Vida Escolar</span>
-      <h2 class="section-title">GALERÍA DE VIDEOS</h2>
-      <p class="section-subtitle">
+<section class="vg-section">
+  <div class="vg-inner">
+
+    <div class="vg-header">
+      <span class="vg-badge">Vida Escolar</span>
+      <h1 class="vg-title">GALERÍA DE VIDEOS</h1>
+      <span class="vg-kanji" lang="ja">動画ギャラリー</span>
+      <p class="vg-subtitle">
         Conoce nuestras instalaciones, eventos destacados, proyectos académicos y el día a día de nuestra comunidad educativa.
       </p>
     </div>
 
-    <div class="video-grid">
+    <!--
+      CÓMO AGREGAR UN VIDEO:
+      Del enlace de YouTube (https://youtu.be/ABC123xyz?si=...) copia SOLO el ID: lo que va
+      después de youtu.be/ y antes del "?"  →  ABC123xyz
+      Pégalo en data-video y en la URL de la miniatura (dos lugares).
+    -->
+    <div class="vg-grid">
 
       <!-- VIDEO 1 -->
-      <article class="video-card">
-        <!-- Reemplaza "dQw4w9WgXcQ" por el ID de tu video en 'data-video' y en las miniaturas -->
-        <div class="video-thumbnail-wrapper" data-video="siHASHzdnOI?si=M-m5DGv-FBCBCBVo">
-          <img 
-            src="https://img.youtube.com/vi/siHASHzdnOI?si=M-m5DGv-FBCBCBVo/hqdefault.jpg" 
-            alt="Recorrido Virtual por el Campus" 
-            loading="lazy"
-            class="video-thumbnail"
-          />
-          <button class="play-button" aria-label="Reproducir video">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="siHASHzdnOI">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/siHASHzdnOI/hqdefault.jpg" alt="Miniatura del video: Mañanita Mexicana" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Mañanita Mexicana">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Eventos</span>
-          <h3 class="video-title">Mañanita Mexicana</h3>
-          <p class="video-description">Llevamos a cabo nuestra Mañanita Mexicana, un evento donde la historia, el civismo y la activación física se encontraron en un mismo lugar.</p>
+        <div class="vg-body">
+          <span class="vg-category">Eventos</span>
+          <h2 class="vg-card-title">Mañanita Mexicana</h2>
+          <p class="vg-desc">Llevamos a cabo nuestra Mañanita Mexicana, un evento donde la historia, el civismo y la activación física se encontraron en un mismo lugar.</p>
         </div>
       </article>
 
       <!-- VIDEO 2 -->
-      <article class="video-card">
-        <div class="video-thumbnail-wrapper" data-video="ivJy-rww_ig?si=tEFpxkf3oPgJ14LJ">
-          <img src="https://img.youtube.com/vi/ivJy-rww_ig?si=tEFpxkf3oPgJ14LJ/hqdefault.jpg" alt="Ceremonia de Graduación" loading="lazy" class="video-thumbnail" />
-          <button class="play-button" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="ivJy-rww_ig">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/ivJy-rww_ig/hqdefault.jpg" alt="Miniatura del video: Back to School 2026-2027" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Back to School 2026-2027">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Eventos</span>
-          <h3 class="video-title">Back to School 2026-2027</h3>
-          <p class="video-description">En Genki School arrancamos esta nueva aventura con toda la actitud, muchísima energía y la inmensa alegría de reencontrarnos con nuestros amigos fieles.</p>
+        <div class="vg-body">
+          <span class="vg-category">Eventos</span>
+          <h2 class="vg-card-title">Back to School 2026-2027</h2>
+          <p class="vg-desc">En Genki School arrancamos esta nueva aventura con toda la actitud, muchísima energía y la inmensa alegría de reencontrarnos con nuestros amigos fieles.</p>
         </div>
       </article>
 
       <!-- VIDEO 3 -->
-      <article class="video-card">
-        <div class="video-thumbnail-wrapper" data-video="26tp6xBiB2M?si=qCDiguw90LPU238D">
-          <img src="https://img.youtube.com/vi/26tp6xBiB2M?si=qCDiguw90LPU238D/hqdefault.jpg" alt="Feria de Ciencias" loading="lazy" class="video-thumbnail" />
-          <button class="play-button" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="26tp6xBiB2M">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/26tp6xBiB2M/hqdefault.jpg" alt="Miniatura del video: Premiación LBL" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Premiación LBL">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Liderazgo</span>
-          <h3 class="video-title">Premiación LBL</h3>
-          <p class="video-description">Nuestro colegio se llenó de emoción, sonrisas y grandes momentos durante la Premiación Little Business Leaders 2026, una ceremonia muy especial en la que reconocimos el talento, la creatividad, el liderazgo y el espíritu emprendedor de nuestros alumnos.</p>
+        <div class="vg-body">
+          <span class="vg-category">Liderazgo</span>
+          <h2 class="vg-card-title">Premiación LBL</h2>
+          <p class="vg-desc">Nuestro colegio se llenó de emoción, sonrisas y grandes momentos durante la Premiación Little Business Leaders 2026, una ceremonia muy especial en la que reconocimos el talento, la creatividad, el liderazgo y el espíritu emprendedor de nuestros alumnos.</p>
         </div>
       </article>
 
       <!-- VIDEO 4 -->
-      <article class="video-card">
-        <div class="video-thumbnail-wrapper" data-video="oYpsw9iRkAo?si=vuWy1UYMVVz5aEsp">
-          <img src="https://img.youtube.com/vi/oYpsw9iRkAo?si=vuWy1UYMVVz5aEsp/hqdefault.jpg" alt="Festival de Arte" loading="lazy" class="video-thumbnail" />
-          <button class="play-button" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="oYpsw9iRkAo">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/oYpsw9iRkAo/hqdefault.jpg" alt="Miniatura del video: Legado Samurai" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Legado Samurai">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Cultura</span>
-          <h3 class="video-title">Legado Samurai</h3>
-          <p class="video-description">Revive los mejores momentos de Legado Samurai, una jornada llena de deporte, convivencia y grandes experiencias en familia.</p>
+        <div class="vg-body">
+          <span class="vg-category">Cultura</span>
+          <h2 class="vg-card-title">Legado Samurai</h2>
+          <p class="vg-desc">Revive los mejores momentos de Legado Samurai, una jornada llena de deporte, convivencia y grandes experiencias en familia.</p>
         </div>
       </article>
 
       <!-- VIDEO 5 -->
-      <article class="video-card">
-        <div class="video-thumbnail-wrapper" data-video="02EKIgNeEec?si=XRaRqvcsvasq6kOc">
-          <img src="https://img.youtube.com/vi/02EKIgNeEec?si=XRaRqvcsvasq6kOc/hqdefault.jpg" alt="Torneo Deportivo" loading="lazy" class="video-thumbnail" />
-          <button class="play-button" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="02EKIgNeEec">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/02EKIgNeEec/hqdefault.jpg" alt="Miniatura del video: Inauguración Palacio de los Dragones" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Inauguración Palacio de los Dragones">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Deportes</span>
-          <h3 class="video-title">Inauguración Palacio de los Dragones</h3>
-          <p class="video-description">Ests espacio no solo es una cancha; es el nuevo corazón del deporte local, diseñado para que nuestros alumnos y la comunidad de Tuxtla alcancen su máximo potencial. </p>
+        <div class="vg-body">
+          <span class="vg-category">Deportes</span>
+          <h2 class="vg-card-title">Inauguración Palacio de los Dragones</h2>
+          <p class="vg-desc">Este espacio no solo es una cancha; es el nuevo corazón del deporte local, diseñado para que nuestros alumnos y la comunidad de Tuxtla alcancen su máximo potencial.</p>
         </div>
       </article>
 
       <!-- VIDEO 6 -->
-      <article class="video-card">
-        <div class="video-thumbnail-wrapper" data-video="tGN8ZVL2GhM?si=Su8ZqE7H2Xp8SvN-">
-          <img src="https://img.youtube.com/vi/tGN8ZVL2GhM?si=Su8ZqE7H2Xp8SvN-/hqdefault.jpg" alt="Programa de Robótica" loading="lazy" class="video-thumbnail" />
-          <button class="play-button" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="tGN8ZVL2GhM">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/tGN8ZVL2GhM/hqdefault.jpg" alt="Miniatura del video: Kurisumasu Kai" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Kurisumasu Kai">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Eventos</span>
-          <h3 class="video-title">Kurisumasu Kai</h3>
-          <p class="video-description">Celebramos nuestro 𝗞𝘂𝗿𝗶𝘀𝘂𝗺𝗮𝘀𝘂 𝗞𝗮𝗶, un evento lleno de magia, sonrisas y espíritu navideño que quedará en el corazón de nuestra comunidad Genki.</p>
+        <div class="vg-body">
+          <span class="vg-category">Eventos</span>
+          <h2 class="vg-card-title">Kurisumasu Kai</h2>
+          <p class="vg-desc">Celebramos nuestro Kurisumasu Kai, un evento lleno de magia, sonrisas y espíritu navideño que quedará en el corazón de nuestra comunidad Genki.</p>
         </div>
       </article>
 
       <!-- VIDEO 7 -->
-      <article class="video-card">
-        <div class="video-thumbnail-wrapper" data-video="G8wuuoPYiXE?si=Iw596XS30xJyfVq0">
-          <img src="https://img.youtube.com/vi/G8wuuoPYiXE?si=Iw596XS30xJyfVq0/hqdefault.jpg" alt="Jornada Ecológica" loading="lazy" class="video-thumbnail" />
-          <button class="play-button" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="G8wuuoPYiXE">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/G8wuuoPYiXE/hqdefault.jpg" alt="Miniatura del video: Spelling Bee" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Spelling Bee">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Académico</span>
-          <h3 class="video-title">Spelling Bee</h3>
-          <p class="video-description">Vivimos una emocionante jornada con nuestro Spelling Bee, donde participaron alumnos de 3º de Preescolar, Primaria y Secundaria, demostrando su habilidad, concentración y dominio del idioma inglés.</p>
+        <div class="vg-body">
+          <span class="vg-category">Académico</span>
+          <h2 class="vg-card-title">Spelling Bee</h2>
+          <p class="vg-desc">Vivimos una emocionante jornada con nuestro Spelling Bee, donde participaron alumnos de 3º de Preescolar, Primaria y Secundaria, demostrando su habilidad, concentración y dominio del idioma inglés.</p>
         </div>
       </article>
 
       <!-- VIDEO 8 -->
-      <article class="video-card">
-        <div class="video-thumbnail-wrapper" data-video="jW2aBBqNXrY?si=PedV-_W_zjW-bfMH">
-          <img src="https://img.youtube.com/vi/jW2aBBqNXrY?si=PedV-_W_zjW-bfMH/hqdefault.jpg" alt="Sinfónica Estudiantil" loading="lazy" class="video-thumbnail" />
-          <button class="play-button" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="jW2aBBqNXrY">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/jW2aBBqNXrY/hqdefault.jpg" alt="Miniatura del video: Fifita Preescolar" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Fifita Preescolar">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Deportes</span>
-          <h3 class="video-title">Fifita Preescolar</h3>
-          <p class="video-description">Sonrisas, emoción y mucho entusiasmo llenaron la cancha durante una jornada inolvidable, donde nuestros pequeños samuráis demostraron que el fútbol es mucho más que anotar goles.</p>
+        <div class="vg-body">
+          <span class="vg-category">Deportes</span>
+          <h2 class="vg-card-title">Fifita Preescolar</h2>
+          <p class="vg-desc">Sonrisas, emoción y mucho entusiasmo llenaron la cancha durante una jornada inolvidable, donde nuestros pequeños samuráis demostraron que el fútbol es mucho más que anotar goles.</p>
         </div>
       </article>
 
       <!-- VIDEO 9 -->
-      <article class="video-card">
-        <div class="video-thumbnail-wrapper" data-video="QR4zQ7bV7RI?si=6AxX1DHybZiFBZ7w">
-          <img src="https://img.youtube.com/vi/QR4zQ7bV7RI?si=6AxX1DHybZiFBZ7w/hqdefault.jpg" alt="Modelo MUN" loading="lazy" class="video-thumbnail" />
-          <button class="play-button" aria-label="Reproducir video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <article class="vg-card">
+        <div class="vg-thumb" data-video="QR4zQ7bV7RI">
+          <img class="vg-thumb-img" src="https://i.ytimg.com/vi/QR4zQ7bV7RI/hqdefault.jpg" alt="Miniatura del video: Hanami Japan Tour" width="480" height="360" loading="lazy" decoding="async">
+          <button class="vg-play" type="button" aria-label="Reproducir video: Hanami Japan Tour">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
         </div>
-        <div class="video-card-body">
-          <span class="video-category">Eventos</span>
-          <h3 class="video-title">Hanami Japan Tour</h3>
-          <p class="video-description">Dimos inicio a nuestro 𝐇𝐚𝐧𝐚𝐦𝐢 𝐉𝐚𝐩𝐚𝐧 𝐓𝐨𝐮𝐫 𝐞𝐧 𝐆𝐞𝐧𝐤𝐢 𝐒𝐜𝐡𝐨𝐨𝐥, viviendo una experiencia muy especial junto a nuestros pequeños samuráis de Maternal, 1º de Preescolar y 1º de Primaria.</p>
+        <div class="vg-body">
+          <span class="vg-category">Eventos</span>
+          <h2 class="vg-card-title">Hanami Japan Tour</h2>
+          <p class="vg-desc">Dimos inicio a nuestro Hanami Japan Tour en Genki School, viviendo una experiencia muy especial junto a nuestros pequeños samuráis de Maternal, 1º de Preescolar y 1º de Primaria.</p>
         </div>
       </article>
 
@@ -230,21 +245,41 @@
   </div>
 </section>
 
-<!-- Script mínimo para activar la reproducción al hacer clic en la miniatura -->
+<!-- Reproducción al hacer clic: carga el video solo cuando el usuario lo pide -->
 <script>
-  document.querySelectorAll('.video-thumbnail-wrapper').forEach(wrapper => {
-    wrapper.addEventListener('click', function() {
-      const videoId = this.getAttribute('data-video');
-      const iframe = document.createElement('iframe');
-      iframe.setAttribute('src', `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`);
-      iframe.setAttribute('title', 'Reproductor de Video');
-      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-      iframe.setAttribute('allowfullscreen', 'true');
-      
-      this.innerHTML = '';
-      this.appendChild(iframe);
+  (function () {
+    var grid = document.querySelector('.vg-grid');
+    if (!grid) return;
+    var active = null;
+
+    grid.addEventListener('click', function (e) {
+      var thumb = e.target.closest('.vg-thumb');
+      if (!thumb || thumb.classList.contains('is-playing')) return;
+
+      // Un solo video a la vez: restaura la miniatura del anterior
+      if (active) {
+        active.innerHTML = active.dataset.original;
+        active.classList.remove('is-playing');
+      }
+
+      // Se queda solo con el ID, aunque se haya pegado con "?si=..."
+      var id = (thumb.dataset.video || '').split('?')[0].trim();
+      if (!id) return;
+
+      thumb.dataset.original = thumb.innerHTML;
+
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      iframe.title = 'Reproductor de video de Genki School';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+
+      thumb.innerHTML = '';
+      thumb.appendChild(iframe);
+      thumb.classList.add('is-playing');
+      active = thumb;
     });
-  });
+  })();
 </script>
     
 
