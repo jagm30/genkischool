@@ -85,77 +85,96 @@
     
 
 
-<section class="genki-section">
-  <div class="genki-container">
-    <!-- Encabezado con imagen principal y título -->
-    <div class="genki-hero">
-      <div class="genki-image-wrapper">
-        <img 
-          src="Bushido.webp" 
-          alt="Sistema Pedagógico Genki" 
-          class="genki-img"
-        />
+<!-- Reemplaza en MetodoGenkiGS.html TODO desde <section class="genki-section"> hasta el </script>
+     que le sigue (la sección y su script "Script para activar animaciones al hacer Scroll") -->
+<!-- Recomendado: en el <head>, carga también el peso 800 de Montserrat:
+     family=Montserrat:wght@300;400;500;600;700;800 -->
+
+<section class="mg-section">
+  <div class="mg-inner">
+
+    <!-- Portada: imagen + título -->
+    <div class="mg-hero">
+      <div class="mg-title-block">
+        <h1 class="mg-title">SISTEMA<br>PEDAGÓGICO<br><span>GENKI</span></h1>
+        <p class="mg-kanji" lang="ja">元気スクールの教育システム</p>
       </div>
 
-      <div class="genki-title-wrapper">
-        <h1 class="genki-title">SISTEMA<br>PEDAGÓGICO<br><span>GENKI</span></h1>
-        <p class="genki-subtitle">元気スクールの教育システム</p>
+      <div class="mg-media">
+        <img src="Bushido.webp" alt="Sistema Pedagógico Genki" class="mg-img" fetchpriority="high" decoding="async">
       </div>
     </div>
 
-    <!-- Sección de Pilares Pedagógicos (Aparecen al hacer scroll) -->
-    <div class="genki-pillars">
-      
+    <!-- Pilares -->
+    <div class="mg-pillars">
+
       <!-- Pilar 1: Kaizen -->
-      <article class="pillar-card scroll-reveal">
-        <div class="pillar-badge badge-kaizen">改善</div>
-        <h2 class="pillar-title">KAIZEN</h2>
-        <p class="pillar-text">
-          Esta palabra japonesa significa <strong>"bueno"</strong> y <strong>"cambio"</strong>. Esta filosofía se refiere a un sistema de mejora continua. Buscamos "crear valor", siendo la felicidad el propósito principal de la educación.
-        </p>
-        <p class="pillar-text">
-          Uno de los objetivos es desarrollar de manera sana y fuerte el cuerpo y la mente. Permite valorar la naturaleza, ser sensitivos, considerados con los demás, creativos y persistentes en alcanzar metas.
-        </p>
+      <article class="mg-pillar">
+        <div class="mg-pillar-kanji" lang="ja" aria-hidden="true">改善</div>
+        <div class="mg-pillar-body">
+          <span class="mg-pillar-label">Pilar 01</span>
+          <h2 class="mg-pillar-title">KAIZEN</h2>
+          <p>
+            Esta palabra japonesa significa <strong>“bueno”</strong> y <strong>“cambio”</strong>. Esta filosofía se refiere a un sistema de mejora continua. Buscamos “crear valor”, siendo la felicidad el propósito principal de la educación.
+          </p>
+          <p>
+            Uno de los objetivos es desarrollar de manera sana y fuerte el cuerpo y la mente. Permite valorar la naturaleza, ser sensitivos, considerados con los demás, creativos y persistentes en alcanzar metas.
+          </p>
+        </div>
       </article>
 
       <!-- Pilar 2: Dotouku -->
-      <article class="pillar-card scroll-reveal">
-        <div class="pillar-badge badge-dotouku">道徳</div>
-        <h2 class="pillar-title">DOTOUKU</h2>
-        <p class="pillar-text">
-          Enseñanza vivencial de valores conforme a la visión de Genki School, mediante una orientación sistemática, para fomentar la autoconciencia de la moralidad y el análisis sobre la propia vida.
-        </p>
+      <article class="mg-pillar">
+        <div class="mg-pillar-kanji" lang="ja" aria-hidden="true">道徳</div>
+        <div class="mg-pillar-body">
+          <span class="mg-pillar-label">Pilar 02</span>
+          <h2 class="mg-pillar-title">DOTOUKU</h2>
+          <p>
+            Enseñanza vivencial de valores conforme a la visión de Genki School, mediante una orientación sistemática, para fomentar la autoconciencia de la moralidad y el análisis sobre la propia vida.
+          </p>
+        </div>
       </article>
 
       <!-- Pilar 3: Bushido -->
-      <article class="pillar-card scroll-reveal">
-        <div class="pillar-badge badge-bushido">武士道</div>
-        <h2 class="pillar-title">BUSHIDŌ</h2>
-        <p class="pillar-text">
-          Es el código de honor de los Samuráis. Al estudiante se le educa en un sistema de disciplina positiva.
-        </p>
-        <p class="pillar-text">
-          Se refiere al pensamiento systematizado en general que forma la base de la ética, las normas morales y los estándares de valor de la clase samurái en la sociedad feudal de Japón desde principios del periodo moderno y, en un sentido amplio, se refiere a la forma de pensar del sentido común, exclusivo de Japón.
-        </p>
+      <article class="mg-pillar">
+        <div class="mg-pillar-kanji" lang="ja" aria-hidden="true">武士道</div>
+        <div class="mg-pillar-body">
+          <span class="mg-pillar-label">Pilar 03</span>
+          <h2 class="mg-pillar-title">BUSHIDŌ</h2>
+          <p>
+            Es el código de honor de los Samuráis. Al estudiante se le educa en un sistema de disciplina positiva.
+          </p>
+          <p>
+            Se refiere al pensamiento sistematizado en general que forma la base de la ética, las normas morales y los estándares de valor de la clase samurái en la sociedad feudal de Japón desde principios del periodo moderno y, en un sentido amplio, se refiere a la forma de pensar del sentido común, exclusivo de Japón.
+          </p>
+        </div>
       </article>
 
     </div>
   </div>
 </section>
 
-<!-- Script para activar animaciones al hacer Scroll -->
+<!-- Aparición suave de las tarjetas al hacer scroll -->
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+  (function () {
+    var cards = document.querySelectorAll('.mg-pillar');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || reduceMotion) return;
+
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
         }
       });
     }, { threshold: 0.15 });
 
-    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
-  });
+    cards.forEach(function (card) {
+      card.classList.add('reveal');
+      io.observe(card);
+    });
+  })();
 </script>
 
     
