@@ -288,194 +288,349 @@ a {
 
 
 /* Inicia apartado Método Genki */
-/* Variables de Color e Identidad */
-:root {
-  --genki-red: #e63946;
-  --genki-yellow: #ffb703;
-  --blue-primary: #193375;
-  --text-dark: #2b2d42;
-  --text-muted: #5c677d;
-  --card-bg: #ffffff;
-}
+/* =========================================================
+   MÉTODO GENKI — PARTE 1
+   REEMPLAZA TODO EL BLOQUE
+   Desde:  /* Inicia apartado Método Genki */   (incluye su :root)
+   Hasta:  /* --- Termina apartado Método Genki --- */
 
-/* Sección Contenedora Principal */
-.genki-section {
-  position: relative;
+   Nota: el :root anterior usaba --genki-blue, que no existía, por eso
+   el badge de Dotouku y la palabra GENKI no tomaban color.
+   ========================================================= */
+
+.mg-section {
+  --mg-line: #e6eaf2;
+
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  background: var(--light-bg);
+  color: var(--dark-text);
   width: 100%;
-  background-color: #fafbfc;
-  padding: 60px 0 80px 0;
-  font-family: 'Montserrat', Roboto, Helvetica, Arial, sans-serif;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
-.genki-container {
-  max-width: 1000px;
+/* Márgenes laterales (64px) mayores que los botones flotantes (58px) */
+.mg-inner {
+  width: min(100% - 128px, 1060px);
   margin: 0 auto;
-  padding: 0 20px;
+  padding-top: clamp(48px, 6vw, 90px);
+  padding-bottom: clamp(70px, 9vw, 120px);
+  box-sizing: border-box;
 }
 
-/* Hero Section (Imagen + Título) */
-.genki-hero {
-  display: flex;
+/* ---------- Portada: imagen + título ---------- */
+.mg-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "title"
+    "image";
+  gap: 32px;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 60px;
-  flex-wrap: wrap;
+  text-align: center;
+  margin-bottom: clamp(48px, 6vw, 80px);
 }
 
-/* Animación de Aparición para la Imagen Principal */
-.genki-image-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: floatIn 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+.mg-title-block { grid-area: title; }
+.mg-media       { grid-area: image; }
 
-@keyframes floatIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.92) translateY(25px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.genki-img {
-  max-width: 500px;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-/* Título */
-.genki-title-wrapper {
-  text-align: left;
-}
-
-.genki-title {
-  font-size: 3.8rem;
-  font-weight: 900;
+.mg-title {
   color: var(--blue-primary);
+  font-size: clamp(2.2rem, 8vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 2px;
   line-height: 1.1;
-  letter-spacing: 1px;
   margin: 0;
 }
 
-.genki-title span {
-  color: var(--genki-blue);
-  font-size: 3.8rem;
+.mg-title span {
+  color: var(--red-accent);
 }
 
-.genki-subtitle {
-  font-size: 1.8rem;
-  color: #d49a17;
+.mg-kanji {
+  color: var(--gold-accent);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(1rem, 4.6vw, 1.5rem);
   font-weight: 700;
-  margin-top: 10px;
   letter-spacing: 2px;
+  margin: 14px 0 0;
 }
 
-/* Tarjetas de Pilares */
-.genki-pillars {
+/* Línea tricolor bajo el título */
+.mg-title-block::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 5px;
+  margin: 24px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--red-accent) 0 33%, var(--gold-accent) 33% 66%, var(--blue-primary) 66% 100%);
+}
+
+.mg-media {
+  display: flex;
+  justify-content: center;
+  animation: mgFloatIn 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mg-img {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.12));
+}
+
+@keyframes mgFloatIn {
+  from { opacity: 0; transform: translateY(25px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (min-width: 993px) {
+  .mg-hero {
+    grid-template-columns: 5fr 6fr;
+    grid-template-areas: "image title";
+    column-gap: 56px;
+    text-align: left;
+  }
+
+  .mg-img {
+    max-width: 460px;
+  }
+
+  .mg-title-block::after {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Pilares ---------- */
+.mg-pillars {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 28px;
 }
 
-.pillar-card {
-  position: relative;
-  background: var(--card-bg);
-  padding: 35px 40px;
-  border-radius: 16px;
-  border-left: 5px solid transparent;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-  transition: all 0.35s ease;
+.mg-pillar {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  background: var(--white);
+  border: 1px solid var(--mg-line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(25, 51, 117, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Borde sutil según categoría */
-.pillar-card:nth-child(1) { border-left-color: var(--genki-red); }
-.pillar-card:nth-child(2) { border-left-color: var(--blue-primary); }
-.pillar-card:nth-child(3) { border-left-color: var(--gold-accent); }
-
-/* EFECTO HOVER: Resaltado sutil */
-.pillar-card:hover {
+.mg-pillar:hover {
   transform: translateY(-6px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-  background-color: #ffffff;
+  box-shadow: 0 16px 34px rgba(25, 51, 117, 0.14);
 }
 
-.pillar-badge {
-  display: inline-block;
-  font-size: 0.9rem;
+/* Panel de color con el kanji */
+.mg-pillar-kanji {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  overflow: hidden;
+  color: var(--white);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 2.6rem;
   font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-bottom: 8px;
+  letter-spacing: 4px;
+  line-height: 1;
+  text-align: center;
+  background: linear-gradient(145deg, var(--red-accent), #b81c19);
 }
 
-.badge-kaizen { color: var(--genki-red); background-color: rgba(230, 57, 70, 0.1); }
-.badge-dotouku { color: var(--genki-blue); background-color: rgba(29, 53, 87, 0.1); }
-.badge-bushido { color: #b45309; background-color: rgba(255, 183, 3, 0.2); }
+/* Círculo decorativo (guiño a la bandera de Japón) */
+.mg-pillar-kanji::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: -40px;
+  bottom: -40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
 
-.pillar-title {
+.mg-pillar:nth-child(2) .mg-pillar-kanji {
+  background: linear-gradient(145deg, var(--blue-primary), #0c2340);
+}
+
+.mg-pillar:nth-child(3) .mg-pillar-kanji {
+  background: linear-gradient(145deg, var(--gold-accent), #b07d0f);
+}
+
+.mg-pillar-body {
+  padding: 32px 38px;
+  min-width: 0;
+}
+
+.mg-pillar-label {
+  display: block;
+  color: var(--gold-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.mg-pillar-title {
+  color: var(--blue-primary);
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--text-dark);
-  margin: 0 0 15px 0;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
+  margin: 0 0 14px;
 }
 
-.pillar-text {
+.mg-pillar-body p {
+  margin: 0 0 12px;
+  color: #4a5568;
   font-size: 1rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  margin: 0 0 12px 0;
-  transition: color 0.3s ease;
+  line-height: 1.75;
+  text-align: left;
 }
 
-.pillar-card:hover .pillar-text {
-  color: var(--text-dark);
-}
-
-.pillar-text:last-child {
+.mg-pillar-body p:last-child {
   margin-bottom: 0;
 }
 
-/* EFECTO SCROLL REVEAL (Aparición progresiva) */
-.scroll-reveal {
+.mg-pillar-body strong {
+  color: var(--blue-primary);
+}
+
+/* Aparición al hacer scroll (la clase .reveal la agrega el JS;
+   sin JavaScript todo se ve normal) */
+.mg-pillar.reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  transform: translateY(36px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
-.scroll-reveal.is-visible {
+.mg-pillar.reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* Adaptación Móvil */
+.mg-pillar.reveal.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+/* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-  .genki-hero {
-    flex-direction: column;
-    text-align: center;
+  .mg-inner {
+    width: calc(100% - 40px);
+    padding-top: 36px;
+    padding-bottom: 64px;
   }
 
-  .genki-title-wrapper {
-    text-align: center;
+  .mg-hero {
+    gap: 24px;
+    margin-bottom: 40px;
   }
 
-  .genki-title {
+  .mg-img {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 700px) {
+  .mg-pillars {
+    gap: 22px;
+  }
+
+  .mg-pillar {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-pillar:hover,
+  .mg-pillar.reveal.is-visible:hover {
+    transform: none;
+  }
+
+  /* El panel pasa a ser una franja superior */
+  .mg-pillar-kanji {
+    padding: 18px 16px;
     font-size: 2rem;
   }
 
-  .genki-title span {
-    font-size: 2.4rem;
+  .mg-pillar-kanji::after {
+    width: 100px;
+    height: 100px;
+    right: -30px;
+    bottom: -50px;
   }
 
-  .pillar-card {
-    padding: 25px 20px;
+  .mg-pillar-body {
+    padding: 22px 20px 26px;
+  }
+
+  .mg-pillar-title {
+    font-size: 1.3rem;
+  }
+
+  .mg-pillar-body p {
+    font-size: 0.97rem;
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-media { animation: none; }
+
+  .mg-pillar.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* --- Termina apartado Método Genki --- */
+
+
+/* =========================================================
+   PARTE 2 — PÉGALO AL FINAL de StyleMetodoGS.css
+   (después de .social-btn.tiktok y del bloque de submenús móviles)
+   ========================================================= */
+
+@media (min-width: 769px) {
+  .social-btn {
+    width: 58px;
+    height: 52px;
+    padding-left: 13px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .social-sidebar {
+    top: auto;
+    bottom: 18px;
+    right: 14px;
+    transform: none;
+  }
+
+  .social-btn {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 28px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .social-btn:hover {
+    transform: none;
+  }
+
+  .social-btn.facebook,
+  .social-btn.tiktok {
+    display: none;
   }
 }
 /* --- Termina apartado Método Genki --- */
