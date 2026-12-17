@@ -85,109 +85,120 @@
 
 
     
-<section class="clubes-section">
-  <div class="clubes-container">
-    
-    <div class="clubes-header fade-in">
-      <h2 class="clubes-title">CLUBES</h2>
-      <span class="clubes-subtitle">部活</span>
+<!-- Reemplaza en ClubesGS.html todo el <section class="clubes-section"> ... </section> -->
+<!-- Además, BORRA el <script> viejo que está al final de la página (el que usa ".fade-in" y la clase
+     "visible"): el script nuevo ya viene incluido aquí abajo. -->
+<!-- Recomendado: en el <head>, carga también el peso 800 de Montserrat:
+     family=Montserrat:wght@300;400;500;600;700;800 -->
+
+<section class="cl-section">
+  <div class="cl-inner">
+
+    <div class="cl-header">
+      <h1 class="cl-title">CLUBES</h1>
+      <span class="cl-kanji" lang="ja">部活</span>
     </div>
 
-    <div class="clubes-cards">
+    <div class="cl-cards">
 
-      <article class="club-card card-blue fade-in">
-        <div class="card-border-gold"></div>
-        <div class="card-content">
-          
-          <div class="card-image-wrapper image-left">
-            <img src="Clubes1.png" alt="Deporte y Disciplina" class="card-img" />
-          </div>
+      <!-- Club 1: Deporte y Disciplina (imagen a la izquierda) -->
+      <article class="cl-card cl-blue">
+        <div class="cl-media">
+          <img src="Clubes1.webp" alt="Deporte y Disciplina" class="cl-img" loading="lazy" decoding="async">
+        </div>
 
-          <div class="card-body">
-            <h3 class="card-title text-gold">Deporte y Disciplina</h3>
-            <ul class="club-list">
-              <li><strong>Fútbol:</strong> Condición física, agilidad y trabajo en equipo.</li>
-              <li><strong>Básquetbol:</strong> Velocidad, liderazgo y decisiones rápidas.</li>
-              <li><strong>Tenis:</strong> Motricidad, reflejos y concentración (impartido por el Centro Estatal de Tenis).</li>
-              <li><strong>Karate:</strong>  Estimula el autocontrol, la disciplina, el respeto y la defensa personal en un ambiente seguro y formativo.</li>
-            </ul>
-
-            <div class="card-action">
-              <a href="https://wa.me/5219611970127?text=¡Hola!%20Quiero%20información%20de%20clubes" target="_blank" rel="noopener" class="btn-whatsapp">
-                <svg class="ws-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.339a9.92 9.92 0 0 0 4.885 1.28h.004c5.507 0 9.99-4.478 9.99-9.985 0-2.667-1.039-5.176-2.928-7.062A9.912 9.912 0 0 0 12.012 2zm0 18.232h-.003a8.23 8.23 0 0 1-4.195-1.149l-.301-.179-3.118.815.83-3.038-.197-.313a8.252 8.252 0 0 1-1.265-4.385c0-4.552 3.704-8.255 8.253-8.255 2.206 0 4.28.86 5.839 2.42 1.558 1.56 2.416 3.634 2.415 5.84 0 4.553-3.704 8.256-8.254 8.256zm4.523-6.177c-.248-.124-1.468-.724-1.695-.807-.227-.083-.393-.124-.559.124-.165.248-.641.807-.786.973-.145.165-.29.186-.538.062-.248-.124-1.047-.386-1.995-1.231-.738-.658-1.236-1.47-1.381-1.718-.145-.248-.015-.382.109-.505.111-.11.248-.29.372-.435.124-.145.165-.248.248-.414.083-.166.042-.31-.021-.434-.062-.124-.559-1.346-.765-1.842-.201-.484-.405-.418-.559-.426l-.476-.008c-.165 0-.434.062-.661.31-.227.248-.868.848-.868 2.068 0 1.22.889 2.398 1.013 2.563.124.165 1.75 2.673 4.239 3.748.592.256 1.055.409 1.416.524.594.189 1.135.162 1.563.098.477-.071 1.468-.6 1.674-1.18.207-.579.207-1.075.145-1.18-.062-.104-.227-.186-.475-.31z"/>
-                </svg>
-                QUIERO INFORMACIÓN
-              </a>
-            </div>
-          </div>
-
+        <div class="cl-body">
+          <span class="cl-label">Área 01</span>
+          <h2 class="cl-card-title">Deporte y Disciplina</h2>
+          <ul class="cl-list">
+            <li><strong>Fútbol:</strong> Condición física, agilidad y trabajo en equipo.</li>
+            <li><strong>Básquetbol:</strong> Velocidad, liderazgo y decisiones rápidas.</li>
+            <li><strong>Tenis:</strong> Motricidad, reflejos y concentración (impartido por el Centro Estatal de Tenis).</li>
+            <li><strong>Karate:</strong> Estimula el autocontrol, la disciplina, el respeto y la defensa personal en un ambiente seguro y formativo.</li>
+          </ul>
+          <a href="https://wa.me/5219611970127?text=¡Hola!%20Quiero%20información%20de%20clubes" target="_blank" rel="noopener noreferrer" class="cl-btn">
+            <svg class="cl-ws" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.339a9.92 9.92 0 0 0 4.885 1.28h.004c5.507 0 9.99-4.478 9.99-9.985 0-2.667-1.039-5.176-2.928-7.062A9.912 9.912 0 0 0 12.012 2zm0 18.232h-.003a8.23 8.23 0 0 1-4.195-1.149l-.301-.179-3.118.815.83-3.038-.197-.313a8.252 8.252 0 0 1-1.265-4.385c0-4.552 3.704-8.255 8.253-8.255 2.206 0 4.28.86 5.839 2.42 1.558 1.56 2.416 3.634 2.415 5.84 0 4.553-3.704 8.256-8.254 8.256zm4.523-6.177c-.248-.124-1.468-.724-1.695-.807-.227-.083-.393-.124-.559.124-.165.248-.641.807-.786.973-.145.165-.29.186-.538.062-.248-.124-1.047-.386-1.995-1.231-.738-.658-1.236-1.47-1.381-1.718-.145-.248-.015-.382.109-.505.111-.11.248-.29.372-.435.124-.145.165-.248.248-.414.083-.166.042-.31-.021-.434-.062-.124-.559-1.346-.765-1.842-.201-.484-.405-.418-.559-.426l-.476-.008c-.165 0-.434.062-.661.31-.227.248-.868.848-.868 2.068 0 1.22.889 2.398 1.013 2.563.124.165 1.75 2.673 4.239 3.748.592.256 1.055.409 1.416.524.594.189 1.135.162 1.563.098.477-.071 1.468-.6 1.674-1.18.207-.579.207-1.075.145-1.18-.062-.104-.227-.186-.475-.31z"/>
+            </svg>
+            QUIERO INFORMACIÓN
+          </a>
         </div>
       </article>
 
-      <article class="club-card card-red fade-in">
-        <div class="card-border-gold"></div>
-        <div class="card-content">
-          
-          <div class="card-body">
-            <h3 class="card-title text-white">Arte y Expresión</h3>
-            <ul class="club-list">
-              <li><strong>Orquesta:</strong> Desarrolla la sensibilidad musical, la disciplina y el trabajo en equipo mediante la práctica instrumental y el lenguaje del ritmo.</li>
-              <li><strong>Baile Versátil:</strong> Coordinación, ritmo y confianza corporal.</li>
-              <li><strong>Arte Terapia:</strong> Fomenta la gestión emocional, la concentración y la relajación mediante la libre expresión artística y actividades creativas.</li>
-              <li><strong>Creatividad en Escena:</strong> Estimula la imaginación, la seguridad al hablar en público y la expresividad a través del teatro y la actuación.</li>
-            </ul>
+      <!-- Club 2: Arte y Expresión (imagen a la derecha, panel rojo) -->
+      <article class="cl-card cl-red">
+        <div class="cl-media">
+          <img src="Clubes2.webp" alt="Arte y Expresión" class="cl-img" loading="lazy" decoding="async">
+        </div>
 
-            <div class="card-action">
-              <a href="https://wa.me/5219611970127?text=¡Hola!%20Quiero%20información%20de%20clubes" target="_blank" rel="noopener" class="btn-whatsapp">
-                <svg class="ws-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.339a9.92 9.92 0 0 0 4.885 1.28h.004c5.507 0 9.99-4.478 9.99-9.985 0-2.667-1.039-5.176-2.928-7.062A9.912 9.912 0 0 0 12.012 2zm0 18.232h-.003a8.23 8.23 0 0 1-4.195-1.149l-.301-.179-3.118.815.83-3.038-.197-.313a8.252 8.252 0 0 1-1.265-4.385c0-4.552 3.704-8.255 8.253-8.255 2.206 0 4.28.86 5.839 2.42 1.558 1.56 2.416 3.634 2.415 5.84 0 4.553-3.704 8.256-8.254 8.256zm4.523-6.177c-.248-.124-1.468-.724-1.695-.807-.227-.083-.393-.124-.559.124-.165.248-.641.807-.786.973-.145.165-.29.186-.538.062-.248-.124-1.047-.386-1.995-1.231-.738-.658-1.236-1.47-1.381-1.718-.145-.248-.015-.382.109-.505.111-.11.248-.29.372-.435.124-.145.165-.248.248-.414.083-.166.042-.31-.021-.434-.062-.124-.559-1.346-.765-1.842-.201-.484-.405-.418-.559-.426l-.476-.008c-.165 0-.434.062-.661.31-.227.248-.868.848-.868 2.068 0 1.22.889 2.398 1.013 2.563.124.165 1.75 2.673 4.239 3.748.592.256 1.055.409 1.416.524.594.189 1.135.162 1.563.098.477-.071 1.468-.6 1.674-1.18.207-.579.207-1.075.145-1.18-.062-.104-.227-.186-.475-.31z"/>
-                </svg>
-                QUIERO INFORMACIÓN
-              </a>
-            </div>
-          </div>
-
-          <div class="card-image-wrapper image-right">
-            <img src="Clubes2.png" alt="Arte y Expresión" class="card-img" />
-          </div>
-
+        <div class="cl-body">
+          <span class="cl-label">Área 02</span>
+          <h2 class="cl-card-title">Arte y Expresión</h2>
+          <ul class="cl-list">
+            <li><strong>Orquesta:</strong> Desarrolla la sensibilidad musical, la disciplina y el trabajo en equipo mediante la práctica instrumental y el lenguaje del ritmo.</li>
+            <li><strong>Baile Versátil:</strong> Coordinación, ritmo y confianza corporal.</li>
+            <li><strong>Arte Terapia:</strong> Fomenta la gestión emocional, la concentración y la relajación mediante la libre expresión artística y actividades creativas.</li>
+            <li><strong>Creatividad en Escena:</strong> Estimula la imaginación, la seguridad al hablar en público y la expresividad a través del teatro y la actuación.</li>
+          </ul>
+          <a href="https://wa.me/5219611970127?text=¡Hola!%20Quiero%20información%20de%20clubes" target="_blank" rel="noopener noreferrer" class="cl-btn">
+            <svg class="cl-ws" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.339a9.92 9.92 0 0 0 4.885 1.28h.004c5.507 0 9.99-4.478 9.99-9.985 0-2.667-1.039-5.176-2.928-7.062A9.912 9.912 0 0 0 12.012 2zm0 18.232h-.003a8.23 8.23 0 0 1-4.195-1.149l-.301-.179-3.118.815.83-3.038-.197-.313a8.252 8.252 0 0 1-1.265-4.385c0-4.552 3.704-8.255 8.253-8.255 2.206 0 4.28.86 5.839 2.42 1.558 1.56 2.416 3.634 2.415 5.84 0 4.553-3.704 8.256-8.254 8.256zm4.523-6.177c-.248-.124-1.468-.724-1.695-.807-.227-.083-.393-.124-.559.124-.165.248-.641.807-.786.973-.145.165-.29.186-.538.062-.248-.124-1.047-.386-1.995-1.231-.738-.658-1.236-1.47-1.381-1.718-.145-.248-.015-.382.109-.505.111-.11.248-.29.372-.435.124-.145.165-.248.248-.414.083-.166.042-.31-.021-.434-.062-.124-.559-1.346-.765-1.842-.201-.484-.405-.418-.559-.426l-.476-.008c-.165 0-.434.062-.661.31-.227.248-.868.848-.868 2.068 0 1.22.889 2.398 1.013 2.563.124.165 1.75 2.673 4.239 3.748.592.256 1.055.409 1.416.524.594.189 1.135.162 1.563.098.477-.071 1.468-.6 1.674-1.18.207-.579.207-1.075.145-1.18-.062-.104-.227-.186-.475-.31z"/>
+            </svg>
+            QUIERO INFORMACIÓN
+          </a>
         </div>
       </article>
 
-      <article class="club-card card-blue fade-in">
-        <div class="card-border-gold"></div>
-        <div class="card-content">
-          
-          <div class="card-image-wrapper image-left">
-            <img src="Clubes3.png" alt="Mente y Ciencia" class="card-img" />
-          </div>
+      <!-- Club 3: Mente y Ciencia (imagen a la izquierda) -->
+      <article class="cl-card cl-blue">
+        <div class="cl-media">
+          <img src="Clubes3.webp" alt="Mente y Ciencia" class="cl-img" loading="lazy" decoding="async">
+        </div>
 
-          <div class="card-body">
-            <h3 class="card-title text-gold">Mente y Ciencia</h3>
-            <ul class="club-list">
-              <li><strong>Mi Tutor:</strong> Refuerzo académico y hábitos de estudio.</li>
-              <li><strong>Mastermind:</strong> Potencia la lógica y la estrategia mediante ajedrez, cubo Rubik y retos mentales.</li>
-              <li><strong>Robótica:</strong> Pensamiento computacional y resolución de problemas mediante proyectos tecnológicos.</li>
-              <li><strong>Cálculo Mental:</strong> Agiliza la memoria y la concentración con ábaco soroban y cálculo visual (impartido en instalaciones de ALOHA Mental Arithmetic).</li>
-            </ul>
-
-            <div class="card-action">
-              <a href="https://wa.me/5219611970127?text=¡Hola!%20Quiero%20información%20de%20clubes" target="_blank" rel="noopener" class="btn-whatsapp">
-                <svg class="ws-icon" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.339a9.92 9.92 0 0 0 4.885 1.28h.004c5.507 0 9.99-4.478 9.99-9.985 0-2.667-1.039-5.176-2.928-7.062A9.912 9.912 0 0 0 12.012 2zm0 18.232h-.003a8.23 8.23 0 0 1-4.195-1.149l-.301-.179-3.118.815.83-3.038-.197-.313a8.252 8.252 0 0 1-1.265-4.385c0-4.552 3.704-8.255 8.253-8.255 2.206 0 4.28.86 5.839 2.42 1.558 1.56 2.416 3.634 2.415 5.84 0 4.553-3.704 8.256-8.254 8.256zm4.523-6.177c-.248-.124-1.468-.724-1.695-.807-.227-.083-.393-.124-.559.124-.165.248-.641.807-.786.973-.145.165-.29.186-.538.062-.248-.124-1.047-.386-1.995-1.231-.738-.658-1.236-1.47-1.381-1.718-.145-.248-.015-.382.109-.505.111-.11.248-.29.372-.435.124-.145.165-.248.248-.414.083-.166.042-.31-.021-.434-.062-.124-.559-1.346-.765-1.842-.201-.484-.405-.418-.559-.426l-.476-.008c-.165 0-.434.062-.661.31-.227.248-.868.848-.868 2.068 0 1.22.889 2.398 1.013 2.563.124.165 1.75 2.673 4.239 3.748.592.256 1.055.409 1.416.524.594.189 1.135.162 1.563.098.477-.071 1.468-.6 1.674-1.18.207-.579.207-1.075.145-1.18-.062-.104-.227-.186-.475-.31z"/>
-                </svg>
-                QUIERO INFORMACIÓN
-              </a>
-            </div>
-          </div>
-
+        <div class="cl-body">
+          <span class="cl-label">Área 03</span>
+          <h2 class="cl-card-title">Mente y Ciencia</h2>
+          <ul class="cl-list">
+            <li><strong>Mi Tutor:</strong> Refuerzo académico y hábitos de estudio.</li>
+            <li><strong>Mastermind:</strong> Potencia la lógica y la estrategia mediante ajedrez, cubo Rubik y retos mentales.</li>
+            <li><strong>Robótica:</strong> Pensamiento computacional y resolución de problemas mediante proyectos tecnológicos.</li>
+            <li><strong>Cálculo Mental:</strong> Agiliza la memoria y la concentración con ábaco soroban y cálculo visual (impartido en instalaciones de ALOHA Mental Arithmetic).</li>
+          </ul>
+          <a href="https://wa.me/5219611970127?text=¡Hola!%20Quiero%20información%20de%20clubes" target="_blank" rel="noopener noreferrer" class="cl-btn">
+            <svg class="cl-ws" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.763.459 3.486 1.332 5.002L2 22l5.127-1.339a9.92 9.92 0 0 0 4.885 1.28h.004c5.507 0 9.99-4.478 9.99-9.985 0-2.667-1.039-5.176-2.928-7.062A9.912 9.912 0 0 0 12.012 2zm0 18.232h-.003a8.23 8.23 0 0 1-4.195-1.149l-.301-.179-3.118.815.83-3.038-.197-.313a8.252 8.252 0 0 1-1.265-4.385c0-4.552 3.704-8.255 8.253-8.255 2.206 0 4.28.86 5.839 2.42 1.558 1.56 2.416 3.634 2.415 5.84 0 4.553-3.704 8.256-8.254 8.256zm4.523-6.177c-.248-.124-1.468-.724-1.695-.807-.227-.083-.393-.124-.559.124-.165.248-.641.807-.786.973-.145.165-.29.186-.538.062-.248-.124-1.047-.386-1.995-1.231-.738-.658-1.236-1.47-1.381-1.718-.145-.248-.015-.382.109-.505.111-.11.248-.29.372-.435.124-.145.165-.248.248-.414.083-.166.042-.31-.021-.434-.062-.124-.559-1.346-.765-1.842-.201-.484-.405-.418-.559-.426l-.476-.008c-.165 0-.434.062-.661.31-.227.248-.868.848-.868 2.068 0 1.22.889 2.398 1.013 2.563.124.165 1.75 2.673 4.239 3.748.592.256 1.055.409 1.416.524.594.189 1.135.162 1.563.098.477-.071 1.468-.6 1.674-1.18.207-.579.207-1.075.145-1.18-.062-.104-.227-.186-.475-.31z"/>
+            </svg>
+            QUIERO INFORMACIÓN
+          </a>
         </div>
       </article>
 
     </div>
   </div>
 </section>
+
+<!-- Aparición suave de las tarjetas al hacer scroll -->
+<script>
+  (function () {
+    var cards = document.querySelectorAll('.cl-card');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window) || reduceMotion) return;
+
+    var io = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    cards.forEach(function (card) {
+      card.classList.add('reveal');
+      io.observe(card);
+    });
+  })();
+</script>
 
     
 
