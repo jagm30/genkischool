@@ -287,255 +287,410 @@ a {
 
 
 /* Inicia apartado Clubes */
-/* ===================================================
-   ESTILOS GENERALES Y FUENTES
-   =================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+/* =========================================================
+   CLUBES — PARTE 1
+   REEMPLAZA TODO EL BLOQUE
+   Desde:  /* Inicia apartado Clubes */   (incluye el @import y su :root)
+   Hasta:  /* --- Termina apartado Clubes --- */
 
-:root {
-  /* Colores */
-  --blue-gradient: linear-gradient(180deg, #162B68 0%, #10204E 100%);
-  --red-gradient: linear-gradient(180deg, #D41A1A 0%, #B00D0D 100%);
-  --gold-color: #E2AD38;
-  --gold-border: #D8A331;
-  --green-btn: #2BD14E;
-  --green-btn-hover: #22B340;
-  --text-white: #FFFFFF;
-}
+   Nota: el @import estaba en medio del archivo, donde los navegadores
+   lo ignoran (debe ir al inicio). No hace falta: la fuente ya se carga
+   desde el <head> del HTML.
+   ========================================================= */
 
-/* Contenedor principal de toda la sección */
-.clubes-section {
+.cl-section {
+  --cl-line: #e6eaf2;
+
+  font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+  color: var(--dark-text);
   width: 100%;
-  font-family: 'Montserrat', sans-serif;
-  padding: 60px 20px;
   box-sizing: border-box;
-  
-  /* ESPACIO PARA LA IMAGEN DE FONDO COMPLETA (Patrón japonés de fondo) */
-  background-image: url('BannerBG.png'); /* <--- REEMPLAZAR RUTA */
-  background-position: top;
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-color: #FFFFFF; /* Color de respaldo */
+
+  /* Patrón japonés superior (tu imagen original).
+     Si estorba la lectura del título, borra la línea siguiente. */
+  background: #ffffff url('BannerBG.png') no-repeat top center / contain;
 }
 
-.clubes-container {
-  max-width: 1000px;
+/* Márgenes laterales (64px) mayores que los botones flotantes (58px) */
+.cl-inner {
+  width: min(100% - 128px, 1060px);
   margin: 0 auto;
+  padding-top: clamp(48px, 6vw, 90px);
+  padding-bottom: clamp(70px, 9vw, 120px);
+  box-sizing: border-box;
 }
 
-/* ===================================================
-   ENCABEZADO
-   =================================================== */
-.clubes-header {
+/* ---------- Encabezado ---------- */
+.cl-header {
+  position: relative;
   text-align: center;
-  margin-bottom: 45px;
+  padding-bottom: 28px;
+  margin-bottom: 56px;
 }
 
-.clubes-title {
-  color: #12225B;
-  font-size: 5rem;
-  font-weight: 900;
-  letter-spacing: 1px;
-  margin: 0;
-  text-transform: uppercase;
+.cl-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--red-accent) 0 33%, var(--gold-accent) 33% 66%, var(--blue-primary) 66% 100%);
 }
 
-.clubes-subtitle {
-  color: #D8A331;
-  font-size: 3rem;
+.cl-title {
+  color: var(--blue-primary);
+  font-size: clamp(2.6rem, 12vw, 4.2rem);
   font-weight: 800;
-  display: block;
-  margin-top: -20px;
+  letter-spacing: 4px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 0;
 }
 
-/* ===================================================
-   TARJETAS Y RECUADROS
-   =================================================== */
-.clubes-cards {
+.cl-kanji {
+  display: block;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--gold-accent);
+  font-size: clamp(1.3rem, 5vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 6px;
+  margin-top: 8px;
+}
+
+/* ---------- Tarjetas ---------- */
+.cl-cards {
   display: flex;
   flex-direction: column;
-  gap: 35px;
+  gap: 32px;
 }
 
-.club-card {
-  position: relative;
-  border-radius: 28px;
-  padding: 8px; /* Espacio para el marco dorado interior */
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+.cl-card {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  background: var(--white);
+  border: 1px solid var(--cl-line);
+  border-top: 4px solid var(--gold-accent);
+  border-radius: 14px;
   overflow: hidden;
+  box-shadow: 0 8px 24px rgba(25, 51, 117, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Degradados */
-.card-blue {
-  background: var(--blue-gradient);
+.cl-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(25, 51, 117, 0.15);
 }
 
-.card-red {
-  background: var(--red-gradient);
+/* Las tarjetas pares llevan la imagen a la derecha */
+.cl-card:nth-child(even) {
+  grid-template-columns: 1fr 360px;
 }
 
-/* BORDE DORADO EXACTO A LA REFERENCIA (Marco superior e interior) */
-.card-border-gold {
-  position: absolute;
-  top: 10;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: 28px;
-  border: 10px solid var(--gold-border);
-  pointer-events: none;
-  z-index: 2;
+.cl-card:nth-child(even) .cl-media {
+  order: 2;
 }
 
-.card-content {
+/* ---------- Panel de color con la imagen ---------- */
+.cl-media {
   position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
-  padding: 30px 50px;
-  gap: 10px;
-}
-
-/* ===================================================
-   IMÁGENES LATERALES
-   =================================================== */
-.card-image-wrapper {
-  flex-shrink: 0;
-  width: 350px;
-  display: flex;
   justify-content: center;
-  align-items: center;
+  padding: 32px 24px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(145deg, var(--blue-primary), #0c2340);
 }
 
-.card-img {
-  max-width: 100%;
+.cl-red .cl-media {
+  background: linear-gradient(145deg, var(--red-accent), #b81c19);
+}
+
+/* Círculos decorativos (guiño a la bandera de Japón) */
+.cl-media::before,
+.cl-media::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.cl-media::before {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cl-media::after {
+  width: 70px;
+  height: 70px;
+  top: 28px;
+  right: 28px;
+  background: var(--gold-accent);
+  opacity: 0.9;
+}
+
+.cl-img {
+  display: block;
+  width: 100%;
+  max-width: 290px;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.3));
 }
 
-/* ===================================================
-   CONTENIDO DE TEXTO
-   =================================================== */
-.card-body {
-  flex-grow: 1;
-  color: var(--text-white);
+/* ---------- Contenido ---------- */
+.cl-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 40px;
+  min-width: 0;
 }
 
-.card-title {
-  font-size: 3rem;
+.cl-label {
+  color: var(--gold-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.cl-card-title {
+  color: var(--blue-primary);
+  font-size: 1.8rem;
   font-weight: 800;
-  margin-top: 0;
-  margin-bottom: 20px;
+  line-height: 1.2;
+  margin: 0 0 20px;
 }
 
-.text-gold {
-  color: var(--gold-color);
-}
-
-.text-white {
-  color: var(--gold-color);
-}
-
-.club-list {
+.cl-list {
   list-style: none;
+  margin: 0 0 24px;
   padding: 0;
-  margin: 0 0 25px 0;
 }
 
-.club-list li {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 12px;
-  font-weight: 400;
+.cl-list li {
+  position: relative;
+  padding: 0 0 0 22px;
+  margin-bottom: 14px;
+  color: #4a5568;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  text-align: left;
 }
 
-.club-list li strong {
+.cl-list li:last-child {
+  margin-bottom: 0;
+}
+
+.cl-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red-accent);
+}
+
+.cl-list strong {
+  color: var(--blue-primary);
   font-weight: 700;
 }
 
-/* ===================================================
-   BOTÓN WHATSAPP CENTRADO
-   =================================================== */
-.card-action {
-  display: flex;
-  justify-content: center; /* Centrado dentro del recuadro */
-  width: 100%;
-  margin-top: 10px;
-}
-
-.btn-whatsapp {
-  background-color: var(--green-btn);
-  color: #FFFFFF;
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 0.85rem;
-  padding: 10px 24px;
-  border-radius: 12px;
+/* Botón de WhatsApp (colores originales) */
+.cl-btn {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  padding: 12px 26px;
+  border-radius: 12px;
+  background-color: #2BD14E;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.btn-whatsapp:hover {
+.cl-btn:hover {
   background-color: #d49a17;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
-.ws-icon {
+.cl-btn:focus-visible {
+  outline: 3px solid var(--gold-accent);
+  outline-offset: 3px;
+}
+
+.cl-ws {
   width: 20px;
   height: 20px;
 }
 
-/* ===================================================
-   ANIMACIÓN DE APARICIÓN (FADE-IN CON SCROLL)
-   =================================================== */
-.fade-in {
+/* Aparición al hacer scroll (la clase .reveal la agrega el JS;
+   sin JavaScript todo se ve normal) */
+.cl-card.reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translateY(36px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
-.fade-in.visible {
+.cl-card.reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* ===================================================
-   RESPONSIVE (DISPOSITIVOS MÓVILES Y TABLETS)
-   =================================================== */
+.cl-card.reveal.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+/* ---------- Responsive ---------- */
 @media (max-width: 850px) {
-  .card-content {
-    flex-direction: column;
-    padding: 35px 20px;
-    text-align: center;
+  .cl-card,
+  .cl-card:nth-child(even) {
+    grid-template-columns: 1fr;
   }
 
-  /* Invertir orden en móvil para que la imagen siempre quede arriba */
-  .image-right {
-    order: -1;
+  /* La imagen siempre arriba en tablet y móvil */
+  .cl-card:nth-child(even) .cl-media {
+    order: 0;
   }
 
-  .card-image-wrapper {
-    width: 250px;
-    margin-bottom: 15px;
+  .cl-card:hover,
+  .cl-card.reveal.is-visible:hover {
+    transform: none;
   }
 
-  .club-list li {
-    text-align: left;
+  .cl-media {
+    padding: 28px 20px;
   }
 
-  .clubes-title {
-    font-size: 4rem;
+  .cl-media::before {
+    width: 240px;
+    height: 240px;
   }
 
-  .card-title {
-    font-size: 2.2rem;
+  .cl-img {
+    max-width: 240px;
+  }
+
+  .cl-body {
+    padding: 28px 24px 30px;
   }
 }
+
+@media (max-width: 768px) {
+  .cl-inner {
+    width: calc(100% - 40px);
+    padding-top: 36px;
+    padding-bottom: 64px;
+  }
+
+  .cl-header {
+    padding-bottom: 22px;
+    margin-bottom: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cl-title {
+    letter-spacing: 2px;
+  }
+
+  .cl-kanji {
+    letter-spacing: 4px;
+  }
+
+  .cl-cards {
+    gap: 24px;
+  }
+
+  .cl-media::after {
+    width: 54px;
+    height: 54px;
+    top: 20px;
+    right: 20px;
+  }
+
+  .cl-body {
+    padding: 24px 20px 26px;
+  }
+
+  .cl-card-title {
+    font-size: 1.45rem;
+    margin-bottom: 16px;
+  }
+
+  .cl-list li {
+    font-size: 0.95rem;
+  }
+
+  .cl-btn {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-card.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* --- Termina apartado Clubes --- */
+
+
+/* =========================================================
+   PARTE 2 — PÉGALO AL FINAL de stylesclubes.css
+   (después de .social-btn.tiktok y del bloque de submenús móviles)
+   ========================================================= */
+
+@media (min-width: 769px) {
+  .social-btn {
+    width: 58px;
+    height: 52px;
+    padding-left: 13px;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .social-sidebar {
+    top: auto;
+    bottom: 18px;
+    right: 14px;
+    transform: none;
+  }
+
+  .social-btn {
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 28px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .social-btn:hover {
+    transform: none;
+  }
+
+  .social-btn.facebook,
+  .social-btn.tiktok {
+    display: none;
+  }
 /* --- Termina apartado Clubes --- */
 
 
